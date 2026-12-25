@@ -17,7 +17,7 @@ let propsP: Promise<Map<string, THREE.Object3D>> | null = null
 export const props = new Map<string, THREE.Object3D>()
 /** The Blender-made pieces: charms, pen, pin, clip, bow, bulb, sprig, seal. */
 export function loadProps() {
-  return (propsP ??= new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'models/props.glb').then((g) => { for (const o of [...g.scene.children]) props.set(o.name, o); return props }).catch((e) => { propsP = null; throw e }))
+  return (propsP ??= (__PREVIEW__ ? import('virtual:props').then((m) => new GLTFLoader().parseAsync(Uint8Array.from(atob(m.default), (c) => c.charCodeAt(0)).buffer, '')) : new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'models/props.glb')).then((g) => { for (const o of [...g.scene.children]) props.set(o.name, o); return props }).catch((e) => { propsP = null; throw e }))
 }
 const METAL = { gold: ['#f2c35e', .2], silver: ['#d9dce2', .2], rose: ['#e3a48f', .22], black: ['#2a282b', .34] } as const
 export const metalMat = (m: keyof typeof METAL) => new THREE.MeshPhysicalMaterial({ color: METAL[m][0], roughness: METAL[m][1], metalness: 1 })
