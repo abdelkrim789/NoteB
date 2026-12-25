@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f7b9c6"><script type="module">
+import '../src/fonts.ts'
+import { picture } from '../src/engine/show.ts'
+import { Stage, loadProps } from '../src/engine/stage.ts'
+import { Book } from '../src/engine/book.ts'
+import { Box } from '../src/engine/box.ts'
+import { Board } from '../src/engine/board.ts'
+import { seedProducts } from '../shared/seed.ts'
+import * as cat from '../shared/catalog.ts'
+import { fontsReady } from '../src/art/render.ts'
+import * as print from '../src/art/print.ts'
+window.L = { picture, Stage, Book, Box, Board, seedProducts, print, ...cat }
+await fontsReady(); await loadProps(); window.ready = 1
+</script>

@@ -1,0 +1,785 @@
+charm star | Étoile | نجمة
+charm heart | Cœur | قلب
+charm moon | Lune | هلال
+charm flower | Fleur | زهرة
+charm key | Clé | مفتاح
+charm planet | Planète | كوكب
+charm clover | Trèfle | برسيم
+charm butterfly | Papillon | فراشة
+metal gold | Doré | ذهبي
+metal silver | Argenté | فضي
+metal rose | Or rose | ذهبي وردي
+metal black | Noir | أسود
+stage queued | En attente | في الانتظار
+stage printing | Impression | الطباعة
+stage binding | Reliure | التجليد
+stage checking | Contrôle | المراجعة
+stage done | Terminé | جاهز
+status new | Nouvelle | جديد
+status confirmed | Confirmée | مؤكد
+status production | En fabrication | قيد الصنع
+status packed | Emballée | مغلّف
+status shipped | Expédiée | تم الشحن
+status delivered | Livrée | تم التسليم
+status failed | Revenue | رجع الطرد
+status cancelled | Annulée | ملغى
+pay unpaid | Pas encore payée | لم يُدفع بعد
+pay paid | Payée | مدفوع
+pay part-refunded | Remboursée en partie | أُرجع جزء من المبلغ
+pay refunded | Remboursée | أُرجع المبلغ
+return requested | Demandé | طلب جديد
+return approved | Accepté | مقبول
+return rejected | Refusé | مرفوض
+return received | Reçu | وصل المنتج
+return closed | Clôturé | منتهٍ
+want refund | Veut être remboursé | يريد استرجاع المال
+want exchange | Veut un nouvel article | يريد منتجًا جديدًا
+want credit | Veut un avoir | يريد رصيدًا للشراء
+condition resell | Peut être revendu | يمكن بيعه من جديد
+condition damaged | Abîmé | متضرر
+condition missing | Manquant | ناقص
+type ready | Prêt | جاهز
+type custom | Sur mesure | حسب الطلب
+type gift | Coffret cadeau | علبة هدية
+side front | Devant | الأمام
+side back | Dos | الخلف
+side spine | Tranche | الكعب
+side inside | Intérieur | الداخل
+finish print | Imprimé | مطبوع
+finish gold | Dorure or | طباعة ذهبية
+finish silver | Dorure argent | طباعة فضية
+finish rose | Dorure or rose | طباعة ذهبية وردية
+finish holo | Dorure arc-en-ciel | طباعة بألوان الطيف
+paper white | Blanc | أبيض
+paper ivory | Ivoire | عاجي
+paper kraft | Kraft | كرافت
+paper black | Noir | أسود
+Gift box | Coffret cadeau | علبة هدية
+One moment | Un instant | لحظة من فضلك
+Back office | Gestion | لوحة الإدارة
+See the shop | Voir la boutique | زيارة المتجر
+Sign out | Se déconnecter | تسجيل الخروج
+Overview | Aperçu | نظرة عامة
+Refresh | Actualiser | تحديث
+Orders marked “sample” are made up, so you can try every screen. | Les commandes « exemple » sont inventées, pour essayer chaque écran. | الطلبات المكتوب عليها «مثال» غير حقيقية، لتجرب كل الشاشات.
+Order {n} | Commande {n} | الطلب {n}
+This is a preview, so there is no password. Everything you change stays in this browser. | C'est un aperçu, donc sans mot de passe. Vos changements restent dans ce navigateur. | هذه نسخة للتجربة، لذلك لا توجد كلمة مرور. كل ما تغيّره يبقى في هذا المتصفح.
+Go in | Entrer | دخول
+Email | E-mail | البريد الإلكتروني
+Password | Mot de passe | كلمة المرور
+Sign in | Se connecter | تسجيل الدخول
+Custom designs | Créations sur mesure | تصاميم حسب الطلب
+Period | Période | الفترة
+7 days | 7 jours | 7 أيام
+30 days | 30 jours | 30 يومًا
+90 days | 90 jours | 90 يومًا
+Sales | Ventes | المبيعات
+{p}% against the period before | {p} % par rapport à la période d'avant | {p}% مقارنة بالفترة السابقة
+Orders | Commandes | الطلبات
+{m} on average | {m} en moyenne | {m} في المتوسط
+Profit before salaries | Bénéfice avant salaires | الربح قبل الأجور
+Sales less materials and delivery | Ventes moins matières et livraison | المبيعات ناقص المواد والتوصيل
+Refused parcels | Colis refusés | طرود مرفوضة
+of {n} finished deliveries | sur {n} livraisons terminées | من أصل {n} عملية توصيل
+Cash with the carrier | Argent chez le livreur | المال عند شركة التوصيل
+Shipped, not paid to you yet | Expédié, pas encore reversé | شُحن ولم يصلك ماله بعد
+Sales each week | Ventes par semaine | المبيعات كل أسبوع
+Sales each day | Ventes par jour | المبيعات كل يوم
+{n} orders | {n} commandes | الطلبات: {n}
+See as a table | Voir en tableau | عرض في جدول
+What sells | Ce qui se vend | الأكثر مبيعًا
+Latest orders | Dernières commandes | آخر الطلبات
+Number, name, phone, wilaya | Numéro, nom, téléphone, wilaya | الرقم، الاسم، الهاتف، الولاية
+Export for Excel | Exporter pour Excel | تصدير إلى Excel
+All | Tout | الكل
+sample | exemple | مثال
+{n} refused before | {n} refus avant | رفض سابقًا: {n}
+No order matches. | Aucune commande trouvée. | لا يوجد طلب مطابق.
+Show more | Voir plus | عرض المزيد
+Replacement from {n} | Remplacement de {n} | بديل عن {n}
+Finish the items below, then you can pack. | Terminez les articles ci-dessous, puis emballez. | أكمل صنع المنتجات أدناه ثم غلّف الطلب.
+To my door | Chez moi | إلى باب البيت
+Pickup office | Point de retrait | مكتب الاستلام
+Call | Appeler | اتصال
+Edit address | Modifier l'adresse | تعديل العنوان
+Packing slip | Bon de livraison | وصل التسليم
+Full name | Nom complet | الاسم الكامل
+Phone | Téléphone | الهاتف
+Wilaya | Wilaya | الولاية
+Commune | Commune | البلدية
+Address | Adresse | العنوان
+Save | Enregistrer | حفظ
+Subtotal | Sous-total | المجموع الجزئي
+Delivery | Livraison | التوصيل
+Total | Total | المجموع
+Given back | Rendu | المبلغ المُرجع
+Mark as not paid | Marquer non payée | تعليم كغير مدفوع
+Mark as paid | Marquer payée | تعليم كمدفوع
+Shipping | Expédition | الشحن
+Carrier | Transporteur | شركة التوصيل
+Tracking number | Numéro de suivi | رقم التتبع
+Private note | Note privée | ملاحظة خاصة
+History | Historique | السجل
+See it in 3D | Voir en 3D | شاهده بالأبعاد الثلاثية
+Drawing at 300 dpi | Dessin à 300 dpi | الرسم بدقة 300 dpi
+Cover print file | Fichier de couverture | ملف طباعة الغلاف
+Pages print file | Fichier des pages | ملف طباعة الصفحات
+Pieces print file | Fichier des éléments | ملف طباعة القطع
+Box | Coffret | العلبة
+Ribbon | Ruban | الشريط
+Tall | Vertical | عمودي
+Wide | Horizontal | أفقي
+spine {n} mm | tranche {n} mm | الكعب {n} مم
+{a}, {n} pages | {a}, {n} pages | {a}، {n} صفحة
+{n} pages, {g} g | {n} pages, {g} g | {n} صفحة، {g} غ
+printed colour | couleur imprimée | لون الطباعة
+Words | Texte | الكلمات
+Photo | Photo | صورة
+Drawing | Dessin | رسم
+Metal charm | Breloque en métal | تعليقة معدنية
+Metal corners | Coins en métal | زوايا معدنية
+Back pocket | Pochette au dos | جيب خلفي
+Sticker sheet | Planche d'autocollants | ورقة ملصقات
+Item | Article | المنتج
+Quantity | Quantité | الكمية
+Price | Prix | السعر
+Already paid | Déjà payé | مدفوع مسبقًا
+To collect in cash | À encaisser en espèces | المبلغ المطلوب نقدًا
+Everything confirmed that needs hands. Oldest first. Move a card with its arrow. | Tout ce qui est confirmé et à fabriquer, le plus ancien d'abord. Déplacez une carte avec sa flèche. | كل ما تأكد ويحتاج إلى صنع، الأقدم أولًا. حرّك البطاقة بالسهم.
+since {d} | depuis le {d} | منذ {d}
+Back to {s} | Revenir à : {s} | رجوع إلى: {s}
+Mark as packed | Marquer emballée | تعليم كمغلّف
+Empty | Vide | فارغ
+Returns | Retours | المرتجعات
+To handle | À traiter | للمعالجة
+Finished | Terminé | منتهية
+No returns here. | Aucun retour ici. | لا توجد مرتجعات هنا.
+Return {n} | Retour {n} | الإرجاع {n}
+Condition | État | الحالة
+Like new, back on the shelf | Comme neuf, remis en rayon | كالجديد، يعود إلى الرف
+Damaged, do not resell | Abîmé, à ne pas revendre | متضرر، لا يُباع
+Not in the parcel | Absent du colis | غير موجود في الطرد
+Photo from the client | Photo du client | صورة من الزبون
+The client would like: {w} | Demande du client : {w} | طلب الزبون: {w}
+Message to the client | Message au client | رسالة إلى الزبون
+Accept | Accepter | قبول
+Refuse | Refuser | رفض
+It is back, I checked it | Colis reçu et vérifié | وصل وفحصته
+How to settle | Comment régler | كيف تسوّي الأمر
+Send a new one | Envoyer un nouveau | إرسال بديل
+Give money back | Rembourser | إرجاع المال
+Store credit | Avoir | رصيد للشراء
+Amount, up to {m} | Montant, jusqu'à {m} | المبلغ، إلى حدود {m}
+Close this return | Clôturer ce retour | إنهاء هذا الإرجاع
+You can settle before the parcel is back. | Vous pouvez régler avant le retour du colis. | يمكنك التسوية قبل وصول الطرد.
+Workshop | Atelier | الورشة
+Products | Produits | المنتجات
+Parts and stock | Pièces et stock | القطع والمخزون
+Clients | Clients | الزبائن
+Discount codes | Codes promo | رموز التخفيض
+Settings | Réglages | الإعدادات
+orders to confirm by phone | commandes à confirmer par téléphone | طلبات للتأكيد بالهاتف
+pieces to make | pièces à fabriquer | قطع للصنع
+parcels to send | colis à envoyer | طرود للإرسال
+returns to answer | retours à traiter | مرتجعات تنتظر الرد
+things running low | stocks presque épuisés | مخزون على وشك النفاد
+New product | Nouveau produit | منتج جديد
+On sale | En vente | معروض للبيع
+Hidden | Masqué | مخفي
+{n} in stock | {n} en stock | المخزون: {n}
+{n} sold | {n} vendus | المبيع: {n}
+Edit product | Modifier le produit | تعديل المنتج
+No design yet | Pas encore de design | لا يوجد تصميم بعد
+Vision board | Tableau de vision | لوحة الأحلام
+Planner | Planner | منظّم
+Notebook | Carnet | دفتر
+Vision boards | Tableaux de vision | لوحات الأحلام
+Planners | Planners | منظّمات
+Notebooks | Carnets | دفاتر
+Good gifts | Idées cadeaux | هدايا جميلة
+For students | Pour étudier | للطلاب
+Design it in the 3D studio | Le créer dans l'atelier 3D | صمّمه في الاستوديو ثلاثي الأبعاد
+Name | Nom | الاسم
+Description | Description | الوصف
+Parts add up to {m} | Total des pièces : {m} | مجموع القطع: {m}
+Price before discount | Prix avant remise | السعر قبل التخفيض
+On sale in the shop | En vente dans la boutique | معروض في المتجر
+Clients can add a name, charm or elastic | Les clients peuvent ajouter prénom, breloque ou élastique | يمكن للزبون إضافة اسم أو تعليقة أو مطاط
+Design it first, so it has a picture. | Créez-le d'abord, pour qu'il ait une image. | صمّمه أولًا لتكون له صورة.
+Yes, delete it for good | Oui, supprimer définitivement | نعم، احذفه نهائيًا
+Delete this product | Supprimer ce produit | حذف هذا المنتج
+These prices and stocks drive the 3D studio. Switch a part off and clients cannot pick it any more. | Ces prix et stocks pilotent l'atelier 3D. Désactivez une pièce et les clients ne peuvent plus la choisir. | هذه الأسعار والكميات تتحكم في الاستوديو. أوقف قطعة فلا يستطيع الزبائن اختيارها.
+Running low | Presque épuisé | على وشك النفاد
+Stock history | Mouvements de stock | سجل المخزون
+Part | Pièce | القطعة
+Cost | Coût | التكلفة
+Stock | Stock | المخزون
+Warn at | Alerte à | التنبيه عند
+On | Actif | مفعّل
+Everything is well stocked. | Tout est bien en stock. | كل شيء متوفر.
+Name or phone | Nom ou téléphone | الاسم أو الهاتف
+Client | Client | الزبون
+Spent | Dépensé | أنفق
+Refused | Refusés | مرفوض
+New code | Nouveau code | رمز جديد
+Free delivery | Livraison offerte | توصيل مجاني
+used {n} times | utilisé {n} fois | مرات الاستعمال: {n}
+Off | Inactif | متوقف
+Discount code | Code promo | رمز التخفيض
+Code | Code | الرمز
+Type | Type | النوع
+Percent | Pourcentage | نسبة مئوية
+Amount | Montant | مبلغ
+Percent off | Remise en % | نسبة التخفيض
+DA off | Remise en DA | التخفيض بالدينار
+Smallest order | Commande minimum | أقل طلب
+How many times (optional) | Nombre d'utilisations (facultatif) | عدد المرات (اختياري)
+Last day (optional) | Dernier jour (facultatif) | آخر يوم (اختياري)
+Delete this code | Supprimer ce code | حذف هذا الرمز
+The shop | La boutique | المتجر
+Shop name | Nom de la boutique | اسم المتجر
+WhatsApp | WhatsApp | واتساب
+Instagram | Instagram | إنستغرام
+Paying | Paiement | الدفع
+Cash on delivery | Paiement à la livraison | الدفع عند الاستلام
+CCP or bank transfer | CCP ou virement | حوالة CCP أو بنكية
+What the client should do | Ce que le client doit faire | ما على الزبون فعله
+Making and returns | Fabrication et retours | الصنع والإرجاع
+Days to make a custom order | Jours pour une commande sur mesure | أيام صنع الطلب الخاص
+Days to ask for a return | Jours pour demander un retour | أيام طلب الإرجاع
+Free delivery from (DA) | Livraison offerte dès (DA) | توصيل مجاني ابتداءً من (دج)
+Leave empty to always charge delivery | Vide = livraison toujours payante | اتركه فارغًا ليبقى التوصيل مدفوعًا
+Personalised items only come back if damaged or wrong | Articles personnalisés : retour seulement si abîmés ou erronés | المنتجات الشخصية تُرجع فقط إذا كانت متضررة أو خاطئة
+Delivery by wilaya | Livraison par wilaya | التوصيل حسب الولاية
+Starting prices are estimates. Put in what your carrier really charges. | Les prix de départ sont des estimations. Mettez les vrais tarifs de votre transporteur. | الأسعار الأولية تقديرية. ضع الأسعار الحقيقية لشركة التوصيل.
+everywhere | partout | في كل الولايات
+Days | Jours | الأيام
+Save settings | Enregistrer les réglages | حفظ الإعدادات
+Change my password | Changer mon mot de passe | تغيير كلمة المرور
+Current password | Mot de passe actuel | كلمة المرور الحالية
+New password | Nouveau mot de passe | كلمة المرور الجديدة
+Change it | Changer | تغيير
+No connection. Check your internet and try again. | Pas de connexion. Vérifiez internet et réessayez. | لا يوجد اتصال. تحقق من الإنترنت وحاول من جديد.
+Something went wrong on our side. Please try again. | Un problème est survenu chez nous. Réessayez. | حدث خلل عندنا. حاول من جديد.
+Choose a photo file | Choisissez une photo | اختر ملف صورة
+This photo could not be opened. Try a JPG or PNG. | Impossible d'ouvrir cette photo. Essayez un JPG ou PNG. | تعذر فتح الصورة. جرّب JPG أو PNG.
+Downloads are not available in this preview | Pas de téléchargement dans cet aperçu | التنزيل غير متاح في هذه النسخة
+This page stumbled | Cette page a trébuché | تعثرت هذه الصفحة
+Your bag is safe. Try again. | Votre panier est intact. Réessayez. | سلتك محفوظة. حاول من جديد.
+Reload | Recharger | إعادة التحميل
+What are we making? | On crée quoi ? | ماذا نصنع اليوم؟
+Try again | Réessayer | حاول من جديد
+There is no page here | Il n'y a rien ici | لا توجد صفحة هنا
+Home | Accueil | الرئيسية
+Write something kind. | Écrivez un mot gentil. | اكتب كلمة طيبة.
+For {n} | Pour {n} | إلى {n}
+Put at least one notebook in the box | Mettez au moins un carnet dans le coffret | ضع دفترًا واحدًا على الأقل في العلبة
+Setting the table | On prépare la table | نجهّز الطاولة
+Open | Ouvert | مفتوح
+Closed | Fermé | مغلق
+Pack a gift box | Composez un coffret | جهّز علبة هدية
+Tap up to four. They drop straight into the box. | Touchez-en jusqu'à quatre. Ils tombent dans le coffret. | اختر حتى أربعة، وستنزل مباشرة في العلبة.
+Box colour | Couleur du coffret | لون العلبة
+Who is it for? | C'est pour qui ? | لمن الهدية؟
+Your card | Votre carte | بطاقتك
+Box and card {m} | Coffret et carte {m} | العلبة والبطاقة {m}
+Tying the bow | On noue le ruban | نربط الشريط
+Close it and add to bag | Fermer et ajouter au panier | أغلقها وأضفها إلى السلة
+My notebook | Mon carnet | دفتري
+Start building | Créer le mien | ابدأ التصميم
+See ready-made | Voir les prêts | شاهد الجاهز
+Your notebook, built piece by piece | Votre carnet, pièce par pièce | دفترك، قطعة بقطعة
+Pick the cover, stack the pages, clip on a charm. You see it in 3D, we print it and bring it to your door. | Choisissez la couverture, empilez les pages, accrochez une breloque. Vous le voyez en 3D, on l'imprime et on vous l'apporte. | اختر الغلاف، رتّب الصفحات، وعلّق نجمة. تراه بالأبعاد الثلاثية، ونطبعه ونوصله إلى بابك.
+Every layer is yours to change | Chaque couche se change | كل طبقة تغيّرها كما تحب
+Touch any part to swap it. Dotted on top, weekly in the middle, habits at the end: it is your stack. | Touchez une pièce pour la changer. Pointillés dessus, semaines au milieu, habitudes à la fin : c'est vous qui décidez. | المس أي قطعة لتبديلها. منقّط في الأعلى، أسبوعي في الوسط، وعادات في النهاية: الترتيب لك.
+Then open it and turn the pages | Puis ouvrez-le et tournez les pages | ثم افتحه وقلّب الصفحات
+What you see is what we print, down to the last line. | Ce que vous voyez est ce qu'on imprime, à la ligne près. | ما تراه هو ما نطبعه، حتى آخر سطر.
+Try a cover | Essayer une couverture | جرّب غلافًا
+Sewn or wire bound, 18 kinds of pages | Cousu ou à spirale, 18 sortes de pages | مخيط أو بسلك، و18 نوعًا من الصفحات
+Months, weeks, habits, budget, in your language | Mois, semaines, habitudes, budget, dans votre langue | أشهر وأسابيع وعادات وميزانية، بلغتك
+Pin photos, words and lights on a real board | Photos, mots et lumières sur un vrai tableau | صور وكلمات وأضواء على لوحة حقيقية
+Ready on the shelf | Prêts en rayon | جاهز على الرف
+See all | Tout voir | عرض الكل
+Pack a gift box, watch it close | Composez un coffret, regardez-le se fermer | جهّز علبة هدية وشاهدها تُغلق
+Drop in up to four notebooks, write the card, choose the ribbon. The lid closes in front of you and we send it just like that. | Glissez jusqu'à quatre carnets, écrivez la carte, choisissez le ruban. Le couvercle se ferme devant vous et on l'envoie tel quel. | ضع حتى أربعة دفاتر، اكتب البطاقة واختر الشريط. يُغلق الغطاء أمامك ونرسلها كما هي.
+Make a gift box | Créer un coffret | اصنع علبة هدية
+An open gift box with two notebooks and a card | Un coffret ouvert avec deux carnets et une carte | علبة هدية مفتوحة فيها دفتران وبطاقة
+How an order goes | Comment ça se passe | كيف يسير الطلب
+You build it | Vous le créez | أنت تصمّم
+Or pick one from the shelf. No account needed. | Ou choisissez-en un en rayon. Sans compte. | أو تختار من الرف. لا حاجة إلى حساب.
+We call you | On vous appelle | نتصل بك
+To confirm the order and the address before anything is printed. | Pour confirmer la commande et l'adresse avant d'imprimer. | لتأكيد الطلب والعنوان قبل الطباعة.
+We print and bind | On imprime et on relie | نطبع ونجلّد
+Your exact file, checked by hand. Around {d} days. | Votre fichier exact, vérifié à la main. Environ {d} jours. | ملفك كما هو، نراجعه يدويًا. حوالي {d} أيام.
+You pay at the door | Vous payez à la porte | تدفع عند الباب
+Cash on delivery, at home or at a pickup office, in all 69 wilayas. | En espèces à la livraison, chez vous ou au point de retrait, dans les 69 wilayas. | نقدًا عند الاستلام، في البيت أو في مكتب الاستلام، في كل الولايات الـ69.
+Sold out | Épuisé | نفد
+New | Nouveau | جديد
+Choose your wilaya | Choisissez votre wilaya | اختر ولايتك
+Your bag is empty | Votre panier est vide | سلتك فارغة
+Build your own | Créer le vôtre | صمّم بنفسك
+Where should it go? | On l'envoie où ? | إلى أين نرسله؟
+We call this number to confirm. | On appelle ce numéro pour confirmer. | نتصل بهذا الرقم للتأكيد.
+Not in this wilaya | Pas dans cette wilaya | غير متوفر في هذه الولاية
+Free | Offert | مجاني
+Choose your wilaya first | Choisissez d'abord la wilaya | اختر ولايتك أولًا
+Sent the day after we call, then {b} days on the road. | Envoyé le lendemain de l'appel, puis {b} jours de route. | يُرسل في اليوم التالي للاتصال، ثم {b} أيام في الطريق.
+Made in {a} days, then {b} days on the road. | Fabriqué en {a} jours, puis {b} jours de route. | الصنع: {a} أيام، ثم {b} أيام في الطريق.
+Anything we should know? (optional) | Une précision ? (facultatif) | هل من ملاحظة؟ (اختياري)
+Payment | Paiement | الدفع
+I checked my design and the spelling. Personalised items are made for me and only come back if damaged or wrong. | J'ai vérifié mon design et l'orthographe. Les articles personnalisés sont faits pour moi et ne sont repris que s'ils sont abîmés ou erronés. | راجعت تصميمي والكتابة. المنتجات الشخصية تُصنع لي ولا تُرجع إلا إذا كانت متضررة أو خاطئة.
+Your order | Votre commande | طلبك
+Apply | Appliquer | تطبيق
+To pay in cash | À payer en espèces | المبلغ نقدًا
+Place my order | Commander | تأكيد الطلب
+Nothing to pay now. We call you before we print. | Rien à payer maintenant. On vous appelle avant d'imprimer. | لا تدفع شيئًا الآن. نتصل بك قبل الطباعة.
+Thank you, it is on our table | Merci, c'est sur notre table | شكرًا، طلبك على طاولتنا
+We will call {p} to confirm, then start making it. | On appelle le {p} pour confirmer, puis on s'y met. | سنتصل بالرقم {p} للتأكيد ثم نبدأ الصنع.
+Order number | Numéro de commande | رقم الطلب
+Follow my order | Suivre ma commande | تتبّع طلبي
+Back to the shop | Retour à la boutique | العودة إلى المتجر
+Received | Reçue | وصلنا
+Confirmed | Confirmée | مؤكد
+Being made | En fabrication | قيد الصنع
+Packed | Emballée | مغلّف
+On the road | En route | في الطريق
+Delivered | Livrée | تم التسليم
+Shipped | Expédiée | تم الشحن
+It arrived damaged | Il est arrivé abîmé | وصل متضررًا
+It is not what I ordered | Ce n'est pas ce que j'ai commandé | ليس ما طلبته
+A problem with the print or binding | Un défaut d'impression ou de reliure | مشكلة في الطباعة أو التجليد
+I changed my mind | J'ai changé d'avis | غيّرت رأيي
+It came too late | Il est arrivé trop tard | وصل متأخرًا جدًا
+Where is my order? | Où est ma commande ? | أين طلبي؟
+Find it | Chercher | بحث
+The parcel came back to us. Call us to send it again. | Le colis nous est revenu. Appelez-nous pour le renvoyer. | رجع الطرد إلينا. اتصل بنا لنرسله من جديد.
+This order was cancelled. | Cette commande a été annulée. | أُلغي هذا الطلب.
+Your store credit: {c}, worth {m} | Votre avoir : {c}, valeur {m} | رصيدك للشراء: {c}، بقيمة {m}
+Your replacement is order {n} | Votre remplacement : commande {n} | البديل هو الطلب {n}
+Refunded: {m} | Remboursé : {m} | المبلغ المُرجع: {m}
+Cancel this order | Annuler cette commande | إلغاء هذا الطلب
+Ask for a return | Demander un retour | طلب إرجاع
+We received your request | Demande bien reçue | وصلنا طلبك
+Reason | Motif | السبب
+Tell us what happened | Dites-nous ce qui s'est passé | أخبرنا بما حدث
+Photo added | Photo ajoutée | أُضيفت الصورة
+Add a photo | Ajouter une photo | إضافة صورة
+Send my request | Envoyer ma demande | إرسال الطلب
+What would you like? | Que souhaitez-vous ? | ماذا تفضّل؟
+A new one | Un nouveau | منتج جديد
+My money back | Être remboursé | استرجاع مالي
+Welcome back | Content de vous revoir | أهلًا بعودتك
+Make an account | Créer un compte | إنشاء حساب
+Keep your designs and orders in one place. You can also order without an account. | Gardez vos créations et commandes au même endroit. Vous pouvez aussi commander sans compte. | احفظ تصاميمك وطلباتك في مكان واحد. ويمكنك الطلب دون حساب.
+At least 8 characters | 8 caractères minimum | 8 أحرف على الأقل
+Create my account | Créer mon compte | إنشاء حسابي
+I am new here | Je suis nouveau ici | أنا جديد هنا
+I already have an account | J'ai déjà un compte | لدي حساب
+Hello {n} | Bonjour {n} | مرحبًا {n}
+My designs | Mes créations | تصاميمي
+Save a design in the studio and it will wait for you here. | Enregistrez une création dans l'atelier, elle vous attendra ici. | احفظ تصميمًا في الاستوديو وستجده هنا.
+Remove | Retirer | إزالة
+My orders | Mes commandes | طلباتي
+No orders yet. | Pas encore de commande. | لا توجد طلبات بعد.
+Delivery and returns | Livraison et retours | التوصيل والإرجاع
+You pay in cash when the parcel is in your hands. We always call first to confirm the order and the total. | Vous payez en espèces quand le colis est entre vos mains. On appelle toujours avant pour confirmer la commande et le total. | تدفع نقدًا عندما يصبح الطرد بين يديك. نتصل دائمًا أولًا لتأكيد الطلب والمبلغ.
+Making | Fabrication | الصنع
+Ready-made items leave within a day. Custom ones take about {d} days, because each is printed and bound for you. | Les articles prêts partent en un jour. Le sur-mesure prend environ {d} jours, car chacun est imprimé et relié pour vous. | تُرسل المنتجات الجاهزة خلال يوم. أما الخاصة فتحتاج حوالي {d} أيام، لأن كل واحد يُطبع ويُجلّد لك.
+Everywhere in Algeria, to your door or to a pickup office. | Partout en Algérie, chez vous ou au point de retrait. | في كل الجزائر، إلى بابك أو إلى مكتب الاستلام.
+Free from {m}. | Offerte dès {m}. | مجاني ابتداءً من {m}.
+Tell us within {n} days of delivery, from the order tracking page. Choose a new one, your money back, or store credit. | Prévenez-nous dans les {n} jours après la livraison, depuis la page de suivi. Choisissez un nouvel article, un remboursement ou un avoir. | أخبرنا خلال {n} أيام من الاستلام، من صفحة تتبّع الطلب. اختر منتجًا جديدًا أو مالك أو رصيدًا للشراء.
+Items with your own design or name only come back if they are damaged or wrong. In that case we pay the return. | Les articles avec votre design ou prénom ne sont repris que s'ils sont abîmés ou erronés. Dans ce cas, le retour est à notre charge. | المنتجات التي عليها تصميمك أو اسمك تُرجع فقط إذا كانت متضررة أو خاطئة، ونتحمّل نحن تكلفة الإرجاع.
+Prices by wilaya | Prix par wilaya | الأسعار حسب الولاية
+This one is gone | Celui-ci n'est plus là | هذا المنتج لم يعد متوفرًا
+{g} g, {mm} mm thick in all | {g} g, {mm} mm d'épaisseur | {g} غ، السُمك الكلي {mm} مم
+Tap a page to turn it | Touchez une page pour la tourner | المس الصفحة لتقليبها
+Add a small touch | Ajoutez une petite touche | أضف لمسة صغيرة
+A name in gold foil | Un prénom en dorure | اسم بالطباعة الذهبية
+A charm on the ribbon | Une breloque sur le ruban | تعليقة على الشريط
+As designed | D'origine | كما هو
+Elastic colour | Couleur de l'élastique | لون المطاط
+Add to bag | Ajouter au panier | أضف إلى السلة
+Only {n} left | Plus que {n} | بقي {n} فقط
+Change everything in the studio | Tout changer dans l'atelier | غيّر كل شيء في الاستوديو
+Cash on delivery in all 69 wilayas. Returns within {n} days. | Paiement à la livraison dans les 69 wilayas. Retours sous {n} jours. | الدفع عند الاستلام في كل الولايات الـ69. الإرجاع خلال {n} أيام.
+Sits well next to | Va bien avec | يناسبه أيضًا
+Designed by us, in stock now. Turn any of them in 3D, open it, and add your name. | Dessinés par nous, en stock. Tournez-les en 3D, ouvrez-les et ajoutez votre prénom. | من تصميمنا ومتوفرة الآن. أدرها بالأبعاد الثلاثية، افتحها، وأضف اسمك.
+Sort | Trier | الترتيب
+Newest first | Les plus récents | الأحدث أولًا
+Price, low to high | Prix croissant | السعر: من الأقل
+Price, high to low | Prix décroissant | السعر: من الأعلى
+Nothing here right now. | Rien ici pour le moment. | لا شيء هنا حاليًا.
+Name: {n} | Prénom : {n} | الاسم: {n}
+With a charm | Avec une breloque | مع تعليقة
+Other elastic colour | Autre couleur d'élastique | لون مطاط آخر
+{n} parts | {n} pièces | القطع: {n}
+Language | Langue | اللغة
+Menu | Menu | القائمة
+My account | Mon compte | حسابي
+Bag, {n} items | Panier, {n} articles | السلة، المنتجات: {n}
+Your bag | Votre panier | سلتك
+Nothing here yet. Build something, or pick a ready-made one. | Encore vide. Créez quelque chose ou prenez un modèle prêt. | لا شيء بعد. صمّم شيئًا أو اختر من الجاهز.
+Delivery is free for this order | La livraison est offerte pour cette commande | التوصيل مجاني لهذا الطلب
+{m} more for free delivery | Encore {m} pour la livraison offerte | أضف {m} ليصبح التوصيل مجانيًا
+Turn it into a gift box | En faire un coffret cadeau | حوّلها إلى علبة هدية
+Order now | Commander | اطلب الآن
+You pay in cash when it arrives. | Vous payez en espèces à l'arrivée. | تدفع نقدًا عند الوصول.
+Notebooks, planners and vision boards, made one at a time in Algeria. | Carnets, planners et tableaux de vision, faits un par un en Algérie. | دفاتر ومنظّمات ولوحات أحلام، تُصنع واحدة واحدة في الجزائر.
+Build a notebook | Créer un carnet | صمّم دفترًا
+Build a planner | Créer un planner | صمّم منظّمًا
+Build a vision board | Créer un tableau de vision | صمّم لوحة أحلام
+Ready-made | Prêts | جاهز
+Track an order | Suivre une commande | تتبّع طلبًا
+This device cannot show 3D, but every option still works. | Cet appareil n'affiche pas la 3D, mais toutes les options marchent. | هذا الجهاز لا يعرض الأبعاد الثلاثية، لكن كل الخيارات تعمل.
+This photo is small and may look soft in print. | Cette photo est petite et peut être floue à l'impression. | هذه الصورة صغيرة وقد لا تكون واضحة عند الطباعة.
+My vision board | Mon tableau de vision | لوحة أحلامي
+My planner | Mon planner | منظّمي
+Your work is kept on this device. Sign in to keep it everywhere. | Votre travail reste sur cet appareil. Connectez-vous pour le retrouver partout. | عملك محفوظ على هذا الجهاز. سجّل الدخول لتجده في كل مكان.
+My design | Ma création | تصميمي
+Saved to your designs | Enregistré dans vos créations | حُفظ في تصاميمك
+Included | Inclus | مشمول
+Undo | Annuler | تراجع
+Redo | Rétablir | إعادة
+Surprise me | Surprenez-moi | فاجئني
+3D model. Drag to turn it. | Modèle 3D. Glissez pour le tourner. | مجسّم ثلاثي الأبعاد. اسحب لتدويره.
+Resize and turn | Redimensionner et tourner | تغيير الحجم والتدوير
+View | Vue | العرض
+Parts | Pièces | القطع
+See the price of each part | Voir le prix de chaque pièce | سعر كل قطعة
+Needs a change | À corriger | يحتاج إلى تعديل
+Use this design | Utiliser ce design | استعمال هذا التصميم
+What is in it | Ce qu'il contient | ماذا يحتوي
+{n} pages, {mm} mm thick, {w} × {h} mm | {n} pages, {mm} mm d'épaisseur, {w} × {h} mm | {n} صفحة، السُمك {mm} مم، {w} × {h} مم
+Give it a name | Donnez-lui un nom | سمِّه
+It is in your bag | C'est dans votre panier | أصبح في سلتك
+Keep building | Continuer | متابعة التصميم
+Start from an idea | Partir d'une idée | ابدأ من فكرة
+Size | Taille | الحجم
+Binding | Reliure | التجليد
+Sewn hardcover | Rigide cousu | غلاف صلب مخيط
+Metal wire | Spirale métal | سلك معدني
+Corners | Coins | الزوايا
+Round | Ronds | مدوّرة
+Square | Carré | مربّع
+Side | Face | الوجه
+Front | Devant | الأمام
+Back | Dos | الخلف
+Spine | Tranche | الكعب
+Inside | Intérieur | الداخل
+Colour | Couleur | اللون
+Pattern | Motif | النقشة
+Plain | Uni | سادة
+Pattern colours | Couleurs du motif | ألوان النقشة
+Pattern colour {n} | Couleur {n} du motif | لون النقشة {n}
+Mix | Mélanger | خلط
+Pattern size | Taille du motif | حجم النقشة
+The back now matches the front | Le dos est comme le devant | أصبح الخلف مثل الأمام
+Use on the back too | Mettre aussi au dos | طبّقه على الخلف أيضًا
+Cover material | Matière de couverture | خامة الغلاف
+Out of stock | En rupture | غير متوفر
+Your name | Votre nom | اسمك
+Add words | Ajouter du texte | إضافة كلمات
+Add a drawing | Ajouter un dessin | إضافة رسم
+On this side | Sur cette face | على هذا الوجه
+Tip: touch anything on the cover to move it. Use two fingers to resize and turn. | Astuce : touchez un élément pour le déplacer. Deux doigts pour l'agrandir et le tourner. | نصيحة: المس أي عنصر لتحريكه، واستعمل إصبعين للتكبير والتدوير.
+pages | pages | صفحة
+{a} to {b} with this binding | {a} à {b} avec cette reliure | من {a} إلى {b} مع هذا التجليد
+Your stack, top to bottom | Votre pile, de haut en bas | ترتيبك، من الأعلى إلى الأسفل
+{n} pages | {n} pages | {n} صفحة
+Move up | Monter | إلى الأعلى
+Move down | Descendre | إلى الأسفل
+Pages to write on | Pages pour écrire | صفحات للكتابة
+Pages to plan with | Pages pour planifier | صفحات للتخطيط
+Pages to keep track | Pages pour suivre | صفحات للمتابعة
+Paper | Papier | الورق
+Paper weight | Grammage | سُمك الورق
+80 g light | 80 g léger | 80 غ خفيف
+100 g smooth | 100 g lisse | 100 غ ناعم
+120 g thick | 120 g épais | 120 غ سميك
+Paper colour | Couleur du papier | لون الورق
+White | Blanc | أبيض
+Ivory | Ivoire | عاجي
+Kraft | Kraft | كرافت
+Black | Noir | أسود
+Printed colour | Couleur imprimée | لون الطباعة
+Language on the pages | Langue des pages | لغة الصفحات
+Elastic band | Élastique | مطاط
+Ribbon bookmark | Marque-page ruban | شريط الصفحة
+Metal pen and loop | Stylo métal et passant | قلم معدني مع حلقة
+Painted page edges | Tranches peintes | حواف ملوّنة
+Small steps still move you | Les petits pas font avancer | الخطوات الصغيرة تتقدم بك
+remember | à retenir | تذكّر
+dream | rêver | حلم
+Direction | Sens | الاتجاه
+Frame | Cadre | الإطار
+Surface | Fond | السطح
+Tap a piece to add it, or pull it up onto the board. | Touchez un élément pour l'ajouter, ou tirez-le sur le tableau. | المس قطعة لإضافتها، أو اسحبها إلى اللوحة.
+Add your own photo | Ajouter votre photo | أضف صورتك
+Cut-out shapes | Formes découpées | أشكال مقصوصة
+Touch a piece on the board to change it. | Touchez un élément du tableau pour le modifier. | المس قطعة على اللوحة لتعديلها.
+Copy | Copier | نسخ
+To front | Devant | إلى الأمام
+Done | Terminé | تم
+Label behind the words | Étiquette derrière le texte | ملصق خلف الكلمات
+Shape | Forme | الشكل
+Soft | Doux | ناعم
+Circle | Cercle | دائرة
+Arch | Arche | قوس
+Finish | Finition | نوع الطباعة
+Real metal foil, pressed in. {p} for this side. | Vraie dorure métallique pressée. {p} pour cette face. | رقائق معدنية حقيقية مضغوطة. {p} لهذا الوجه.
+Turn | Tourner | التدوير
+Caption | Légende | التعليق
+Change the photo | Changer la photo | تغيير الصورة
+Put your photo here | Mettez votre photo ici | ضع صورتك هنا
+This is my year | C'est mon année | هذه سنتي
+None | Aucun | بدون
+Any colour | Autre couleur | أي لون
+Less | Moins | أقل
+More | Plus | أكثر
+Close | Fermer | إغلاق
+This device cannot show 3D. You can still order below. | Cet appareil n'affiche pas la 3D. Vous pouvez quand même commander. | هذا الجهاز لا يعرض الأبعاد الثلاثية. يمكنك الطلب من الأسفل.
+Whole | Entier | كامل
+Layers | Couches | الطبقات
+Body | Format | الهيكل
+Cover | Couverture | الغلاف
+Words & art | Texte et art | كلمات ورسوم
+Pages | Pages | الصفحات
+Extras | Extras | الإضافات
+Board | Tableau | اللوحة
+Pieces | Éléments | القطع
+Edit piece | Modifier | تعديل القطعة
+Student | Étudiant | طالب
+Artist | Artiste | فنان
+A gift | Un cadeau | هدية
+Reader | Lecteur | قارئ
+Work | Travail | العمل
+Small 30 × 40 | Petit 30 × 40 | صغيرة 30 × 40
+Medium 45 × 60 | Moyen 45 × 60 | متوسطة 45 × 60
+Statement 60 × 90 | Grand 60 × 90 | كبيرة 60 × 90
+Base | Base | الأساس
+Pocket A6 | Poche A6 | جيب A6
+Classic A5 | Classique A5 | كلاسيكي A5
+Large B5 | Grand B5 | كبير B5
+Desk A4 | Bureau A4 | مكتبي A4
+Soft-touch matte | Mat velouté | مطفي ناعم
+High gloss | Brillant | لامع
+Woven linen | Lin tissé | كتان منسوج
+Vegan leather | Cuir végétal | جلد نباتي
+Raw kraft | Kraft brut | كرافت خام
+Velvet | Velours | مخمل
+Sewn hardcover, lies flat | Rigide cousu, s'ouvre à plat | غلاف صلب مخيط، ينفتح بالكامل
+Metal wire, folds back | Spirale métal, se replie | سلك معدني، يُطوى للخلف
+80 g paper, each 16 pages | Papier 80 g, par 16 pages | ورق 80 غ، لكل 16 صفحة
+100 g paper, each 16 pages | Papier 100 g, par 16 pages | ورق 100 غ، لكل 16 صفحة
+120 g paper, each 16 pages | Papier 120 g, par 16 pages | ورق 120 غ، لكل 16 صفحة
+Planner layouts, each 16 pages | Pages planner, par 16 pages | صفحات التخطيط، لكل 16 صفحة
+Print | Impression | الطباعة
+Foil stamping, each side | Dorure, par face | طباعة معدنية، لكل وجه
+Photo printing | Impression photo | طباعة الصور
+Printed inside covers | Intérieur de couverture imprimé | طباعة داخل الغلاف
+Small board 30 × 40 | Petit tableau 30 × 40 | لوحة صغيرة 30 × 40
+Medium board 45 × 60 | Tableau moyen 45 × 60 | لوحة متوسطة 45 × 60
+Statement board 60 × 90 | Grand tableau 60 × 90 | لوحة كبيرة 60 × 90
+Oak frame | Cadre chêne | إطار بلوط
+Walnut frame | Cadre noyer | إطار جوز
+White frame | Cadre blanc | إطار أبيض
+Black frame | Cadre noir | إطار أسود
+Brass frame | Cadre laiton | إطار نحاسي
+Cork | Liège | فلين
+Wool felt | Feutre de laine | لباد صوفي
+Linen | Lin | كتان
+Cotton canvas | Toile de coton | قماش قطني
+Board pieces | Éléments du tableau | قطع اللوحة
+Photo print | Photo imprimée | صورة مطبوعة
+Quote card | Carte citation | بطاقة اقتباس
+Sticky note | Post-it | ورقة لاصقة
+Cut-out word | Mot découpé | كلمة مقصوصة
+Washi tape strip | Bande de washi | شريط واشي
+Push pin | Punaise | دبوس
+String lights | Guirlande lumineuse | حبل أضواء
+Month calendar | Calendrier du mois | تقويم الشهر
+Dried sprig | Brin séché | غصن مجفف
+Cut-out shape | Forme découpée | شكل مقصوص
+Brass clip | Pince en laiton | مشبك نحاسي
+Gift | Cadeau | هدية
+Gift box with ribbon and card | Coffret avec ruban et carte | علبة هدية بشريط وبطاقة
+Personal touch | Touche perso | لمسة شخصية
+Name in foil on a ready-made | Prénom doré sur un modèle prêt | اسم مذهّب على منتج جاهز
+Charm on a ready-made | Breloque sur un modèle prêt | تعليقة على منتج جاهز
+Lined | Ligné | مسطّر
+7 mm lines with a margin | Lignes 7 mm avec marge | أسطر 7 مم مع هامش
+Dotted | Pointillé | منقّط
+5 mm dots | Points 5 mm | نقاط 5 مم
+Grid | Quadrillé | مربعات
+5 mm squares | Carreaux 5 mm | مربعات 5 مم
+Blank | Blanc | بيضاء
+Nothing in the way | Rien pour gêner | مساحة حرة
+Study notes | Notes de cours | ملاحظات الدراسة
+Cues, notes, summary | Mots-clés, notes, résumé | أفكار، ملاحظات، ملخص
+Music | Musique | موسيقى
+Ten staves a page | Dix portées par page | عشرة مدرّجات في الصفحة
+Monthly | Mois | شهري
+A month on one page | Un mois sur une page | شهر في صفحة
+Weekly | Semaine | أسبوعي
+Seven days and notes | Sept jours et notes | سبعة أيام وملاحظات
+Daily | Jour | يومي
+Hours, top three, notes | Heures, trois priorités, notes | ساعات، أهم ثلاثة، ملاحظات
+Goals | Objectifs | الأهداف
+Break one goal into steps | Un objectif, étape par étape | قسّم الهدف إلى خطوات
+Projects | Projets | المشاريع
+Tasks, dates, status | Tâches, dates, état | مهام، تواريخ، حالة
+Habits | Habitudes | العادات
+31 days, 14 habits | 31 jours, 14 habitudes | 31 يومًا، 14 عادة
+Budget | Budget | الميزانية
+Money in, money out | Entrées et dépenses | الدخل والمصاريف
+Meals | Repas | الوجبات
+Week menu and shopping | Menu et courses de la semaine | قائمة الأسبوع والمشتريات
+Mood & gratitude | Humeur et gratitude | المزاج والامتنان
+A short daily check-in | Un petit point chaque jour | وقفة قصيرة كل يوم
+Reading log | Lectures | سجل القراءة
+Books, stars, thoughts | Livres, étoiles, idées | كتب، نجوم، أفكار
+Fitness | Sport | الرياضة
+Sets, reps, water | Séries, répétitions, eau | مجموعات، تكرارات، ماء
+Recipes | Recettes | الوصفات
+Ingredients and method | Ingrédients et préparation | المقادير والطريقة
+Arches | Arches | أقواس
+Bloom | Floraison | تفتّح
+Branch | Branche | غصن
+Butterfly | Papillon | فراشة
+Cherries | Cerises | كرز
+Cherry check | Vichy cerise | مربعات الكرز
+Citrus grove | Verger d'agrumes | بستان الحمضيات
+Cloud | Nuage | سحابة
+Crown | Couronne | تاج
+Cut-out | Découpage | قصاصة
+Daisy | Marguerite | أقحوان
+Deckchair | Transat | خطوط الشاطئ
+Eight-point star | Étoile à huit branches | نجمة ثمانية
+Eye | Œil | عين
+Gingham | Vichy | مربعات قماش
+Gold | Or | ذهبي
+Heart | Cœur | قلب
+Ink | Encre | حبر
+Label | Étiquette | ملصق
+Layered hills | Collines | تلال متدرجة
+Leaf | Feuille | ورقة شجر
+Lemon | Citron | ليمون
+Marbled ink | Encre marbrée | رخام
+Meadow | Prairie | مرج
+Moon | Lune | قمر
+Mountains | Montagnes | جبال
+Mushroom | Champignon | فطر
+Night sky | Ciel de nuit | سماء الليل
+Open book | Livre ouvert | كتاب مفتوح
+Ornament | Ornement | زخرفة
+Paper cut-outs | Papiers découpés | قصاصات ورق
+Polka | Pois | نقاط
+Pressed garden | Jardin pressé | حديقة
+Rainbow | Arc-en-ciel | قوس قزح
+Rose gold | Or rose | ذهبي وردي
+Silver | Argent | فضي
+Smile | Sourire | ابتسامة
+Sparkle | Éclat | بريق
+Star | Étoile | نجمة
+Sun rays | Rayons de soleil | أشعة الشمس
+Sun | Soleil | شمس
+Terrazzo | Terrazzo | تيرازو
+Tulip | Tulipe | توليب
+Wave | Vague | موجة
+Waves | Vagues | أمواج
+Wavy check | Damier ondulé | مربعات متموجة
+Zellige | Zellige | زليج
+Front cover | Couverture | الغلاف الأمامي
+Back cover | Dos | الغلاف الخلفي
+Charm | Breloque | تعليقة
+Pen and loop | Stylo | قلم وحلقة
+Wire binding | Spirale | السلك
+A gift box holds one to four items | Un coffret contient un à quatre articles | تتسع العلبة من منتج إلى أربعة
+Another product already uses this name | Un autre produit porte déjà ce nom | يوجد منتج آخر بهذا الاسم
+Choose a reason | Choisissez un motif | اختر سببًا
+Choose at least one item | Choisissez au moins un article | اختر منتجًا واحدًا على الأقل
+Confirm the order first | Confirmez d'abord la commande | أكّد الطلب أولًا
+Email or password is wrong | E-mail ou mot de passe incorrect | البريد أو كلمة المرور غير صحيحة
+Enter a valid Algerian phone number, like 0550 12 34 56 | Entrez un numéro algérien valide, comme 0550 12 34 56 | أدخل رقم هاتف جزائري صحيح، مثل 0550123456
+Enter a valid email | Entrez un e-mail valide | أدخل بريدًا إلكترونيًا صحيحًا
+Finish making every item first | Terminez d'abord tous les articles | أكمل صنع كل المنتجات أولًا
+Keep at least one payment method on | Gardez au moins un mode de paiement | أبقِ طريقة دفع واحدة على الأقل
+No pickup office in this wilaya | Pas de point de retrait dans cette wilaya | لا يوجد مكتب استلام في هذه الولاية
+Order not found | Commande introuvable | الطلب غير موجود
+Personalised items can only come back if they are damaged or wrong | Un article personnalisé n'est repris que s'il est abîmé ou erroné | المنتجات الشخصية تُرجع فقط إذا كانت متضررة أو خاطئة
+Please confirm that you checked your design | Confirmez que vous avez vérifié votre design | أكّد أنك راجعت تصميمك
+Please sign in to the back office | Connectez-vous à la gestion | سجّل الدخول إلى لوحة الإدارة
+Please sign in | Connectez-vous | سجّل الدخول من فضلك
+Return not found | Retour introuvable | الإرجاع غير موجود
+Tell the client why | Dites au client pourquoi | اشرح السبب للزبون
+The current password is wrong | Le mot de passe actuel est faux | كلمة المرور الحالية غير صحيحة
+This code already exists | Ce code existe déjà | هذا الرمز موجود
+This code is not valid | Ce code n'est pas valable | هذا الرمز غير صالح
+This email already has an account | Cet e-mail a déjà un compte | يوجد حساب بهذا البريد
+This item already has a return request | Un retour est déjà demandé pour cet article | يوجد طلب إرجاع لهذا المنتج
+This order has already left | Cette commande est déjà partie | خرج هذا الطلب بالفعل
+This payment method is not available | Ce mode de paiement n'est pas disponible | طريقة الدفع هذه غير متاحة
+This product is no longer sold | Ce produit n'est plus vendu | لم يعد هذا المنتج معروضًا
+This step is not possible now | Cette étape n'est pas possible maintenant | هذه الخطوة غير ممكنة الآن
+Too many attempts. Please wait a few minutes and try again. | Trop d'essais. Attendez quelques minutes. | محاولات كثيرة. انتظر بضع دقائق ثم حاول.
+Use a JPG, PNG or WebP photo under 10 MB | Utilisez une photo JPG, PNG ou WebP de moins de 10 Mo | استعمل صورة JPG أو PNG أو WebP أقل من 10 ميغا
+Use a password of at least 8 characters | Mot de passe de 8 caractères minimum | استعمل كلمة مرور من 8 أحرف على الأقل
+We already started this order. Please call us to change it. | Cette commande est déjà commencée. Appelez-nous pour la modifier. | بدأنا هذا الطلب. اتصل بنا لتغييره.
+We could not find an order with this number and phone | Aucune commande avec ce numéro et ce téléphone | لم نجد طلبًا بهذا الرقم وهذا الهاتف
+We do not deliver to this wilaya yet | On ne livre pas encore cette wilaya | لا نوصل إلى هذه الولاية بعد
+You can ask for a return once the order is delivered | Vous pourrez demander un retour après la livraison | يمكنك طلب الإرجاع بعد التسليم
+You can keep up to 60 designs | Vous pouvez garder 60 créations | يمكنك حفظ 60 تصميمًا كحد أقصى
+{name} is too long | {name} : trop long | {name}: النص طويل جدًا
+{name} is out of stock. | {name} : en rupture de stock. | {name}: غير متوفر حاليًا.
+{name} is not available right now. | {name} : indisponible pour le moment. | {name}: غير متاح حاليًا.
+Check the value of: {name} | Vérifiez la valeur : {name} | تحقق من القيمة: {name}
+Only {n} left of {p}. | Plus que {n} pour {p}. | بقي {n} فقط من {p}.
+Please fill in: {name} | À remplir : {name} | يرجى ملء: {name}
+Returns are open for {n} days after delivery | Les retours sont possibles {n} jours après la livraison | الإرجاع متاح خلال {n} أيام من التسليم
+This code needs an order of at least {n} DA | Ce code demande une commande d'au moins {n} DA | يتطلب هذا الرمز طلبًا بقيمة {n} دج على الأقل
+This binding needs at least {a} pages. Add {b} more. | Cette reliure demande au moins {a} pages. Ajoutez-en {b}. | يحتاج هذا التجليد إلى {a} صفحة على الأقل. أضف {b}.
+This binding holds up to {a} pages. Remove {b}. | Cette reliure accepte jusqu'à {a} pages. Retirez-en {b}. | يتسع هذا التجليد حتى {a} صفحة. أزل {b}.
+Address updated | Adresse modifiée | عُدّل العنوان
+Cancelled by the client | Annulée par le client | ألغاه الزبون
+Cash collected | Argent encaissé | استُلم المبلغ
+Order placed | Commande passée | سُجّل الطلب
+Return {n} closed | Retour {n} clôturé | انتهى الإرجاع {n}
+Return {n} rejected | Retour {n} refusé | رُفض الإرجاع {n}
+Return {n} requested | Retour {n} demandé | طُلب الإرجاع {n}
+name | nom | الاسم
+city | commune | البلدية
+address | adresse | العنوان
+phone | téléphone | الهاتف
+amount | montant | المبلغ
+price | prix | السعر
+Approved | Accepté | مقبول
+Best seller | Meilleure vente | الأكثر مبيعًا
+Cancel order | Annuler la commande | إلغاء الطلب
+Cancelled by the shop | Annulée par la boutique | ألغاه المتجر
+Confirmed by phone | Confirmée par téléphone | تأكد بالهاتف
+Corrected by hand | Corrigé à la main | صُحّح يدويًا
+Delivered and paid | Livrée et payée | سُلّم ودُفع
+Handed to the carrier | Remise au transporteur | سُلّم لشركة التوصيل
+In stock | En stock | متوفر
+Payment marked as not received | Paiement marqué non reçu | سُجّل الدفع كغير مستلم
+Payment received | Paiement reçu | استُلم الدفع
+Received and checked | Reçu et vérifié | وصل وفُحص
+Refunded | Remboursé | أُرجع المبلغ
+Refused or not delivered | Refusée ou non livrée | رُفض أو لم يُسلّم
+Rejected | Refusé | مرفوض
+Requested | Demandé | مطلوب
+Saved | Enregistré | تم الحفظ
+Start making | Lancer la fabrication | بدء الصنع
+Status | Statut | الحالة
+Items | Articles | المنتجات
+Number | Numéro | الرقم
+Discount | Remise | التخفيض
+Date | Date | التاريخ
+Store credit given | Avoir accordé | مُنح رصيد للشراء
+Warn me at | M'alerter à | نبّهني عند
+What it costs you | Ce que ça vous coûte | تكلفته عليك
+{o} cancelled | {o} annulée | أُلغي {o}
+{o} came back | {o} revenue | رجع {o}
+{o} sent again | {o} renvoyée | أُعيد إرسال {o}
+{o} returned | {o} retourné | أُرجع {o}
+Backing and hooks | Dos et crochets | الظهر والخطاطيف

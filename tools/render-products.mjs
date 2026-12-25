@@ -1,0 +1,17 @@
+// Takes the still pictures of the ready-made products from the same 3D models the shop uses.
+// Start `npx vite` first, then: node tools/render-products.mjs   (needs Playwright with Chromium)
+import { createRequire } from 'node:module'
+import { mkdirSync, writeFileSync } from 'node:fs'
+const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright')
+mkdirSync('public/products', { recursive: true })
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), only = process.argv.slice(2)
+const save = (n, u) => writeFileSync(`public/products/${n}.webp`, Buffer.from(u.split(',')[1], 'base64'))
+const jobs = await (async () => { const p = await b.newPage(); await p.goto('http://localhost:5173/tools/lab.html'); await p.waitForFunction('window.ready', null, { timeout: 90000 }); const l = await p.evaluate(() => L.seedProducts(1).map((x) => [x.slug, x.category])); await p.close(); return l.flatMap(([s, c]) => [[s, s, 'closed'], [s + '-2', s, c === 'board' ? 'explode' : 'open']]).concat([['cut-paper-garden-x', 'cut-paper-garden', 'explode'], ['sunrise-planner-x', 'sunrise-planner', 'explode'], ['custom-1', '', ''], ['custom-2', '', ''], ['gift-box', '', '']]).filter((j) => !only.length || only.includes(j[0])) })()
+await Promise.all([0, 1, 2].map(async (k) => {
+  const p = await b.newPage(); p.on('pageerror', (e) => console.log('page:', e.message)); await p.goto('http://localhost:5173/tools/lab.html'); await p.waitForFunction('window.ready', null, { timeout: 90000 })
+  for (let i = k; i < jobs.length; i += 3) { const [name, slug, view] = jobs[i]; save(name, await p.evaluate(async ([name, slug, view]) => { const { art, newBook } = L
+    if (name === 'gift-box') { const s = new L.Stage(null, [1100, 900]), b = new L.Box(() => {}), P = L.seedProducts(1), d = (x) => P.find((p) => p.slug === x).design; b.style('#e4344f', '#ffc9d6', 'Happy new year!\nMay every page be a good one.', 'For Lina'); b.setBooks([{ id: 'a', design: d('cut-paper-garden') }, { id: 'b', design: d('night-reader') }]); s.add(b); s.shadowBox(4.5); for (let i = 0; i < 90; i++) b.tick(.04); const z = b.size; s.fit(z.w, z.h, z.c, true, 1.02); s.floorY.set(0); s.look(.4, .7); s.settle(); s.render(); const c = document.createElement('canvas'); c.width = 1100; c.height = 900; c.getContext('2d').drawImage(s.r.domElement, 0, 0); return c.toDataURL('image/webp', .86) }
+    const mine = { 'custom-1': () => newBook('notebook', { size: 'b5', cover: 'gloss', sides: { front: art('#cbb6f0', 'checker'), back: art('#cbb6f0'), spine: art('#5b0f2b'), inside: art('#ffe169') }, els: [{ id: 'a', side: 'front', type: 'text', text: 'Lina', font: 'Pacifico', x: .5, y: .45, size: .26, rot: -6, color: '#ffffff', finish: 'gold' }] }), 'custom-2': () => newBook('notebook', { cover: 'velvet', sides: { front: art('#123c36', 'garden', ['#7fb069', '#ffc9d6', '#ffb03a', '#a9d3ee']), back: art('#123c36'), spine: art('#0b2622'), inside: art('#ffc9d6') }, els: [{ id: 'a', side: 'front', type: 'text', text: 'أمي', font: 'Aref Ruqaa', x: .5, y: .2, size: .3, rot: 0, color: '#ffffff', finish: 'gold' }], extras: { elastic: null, ribbon: '#ffb03a', pocket: true, pen: null, charm: { shape: 'heart', metal: 'gold' }, corners: 'gold', edges: '#d9a441', stickers: false } }) }
+    return L.picture(mine[name] ? mine[name]() : L.seedProducts(1).find((p) => p.slug === slug).design, view || 'closed', 800, 900) }, [name, slug, view])); console.log(name) }
+}))
+await b.close()

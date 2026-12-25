@@ -1,0 +1,51 @@
+import { PDFDocument } from 'pdf-lib'
+import type { BoardDesign, BookDesign, Finish, Side } from '../../shared/types.ts'
+import { BLEED, bom, DEFAULT_OPTIONS, pageCount, PAGES, SIZES, spineMm, TURN_IN } from '../../shared/catalog.ts'
+import { drawSide, fontsReady, picsReady, sideSize } from './render.ts'
+import { drawPage } from './pages.ts'
+
+const MM = 72 / 25.4
+const cv = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c }
+const jpg = (c: HTMLCanvasElement, png = false) => new Promise<Uint8Array>((ok, no) => c.toBlob(async (b) => (b ? ok(new Uint8Array(await b.arrayBuffer())) : no(new Error('This device has too little memory for a full-size print file. Try on a computer.'))), png ? 'image/png' : 'image/jpeg', .95))
+/** Draws one side with its edges mirrored outwards, so trimming or folding never shows white. */
+function withBleed(d: BookDesign, side: Side, k: number, pad: number, mode: 'print' | 'mask', foil?: Finish) {
+  const s = sideSize(d, side), a = cv(s.w * k, s.h * k), g = a.getContext('2d')!; g.scale(k, k); drawSide(g, foil ? { ...d, els: d.els.filter((e) => e.finish === foil) } : d, side, mode); if (!pad) return a
+  const p = Math.round(pad * k), o = cv(a.width + p * 2, a.height + p * 2), q = o.getContext('2d')!; if (mode === 'mask') { q.fillStyle = '#000'; q.fillRect(0, 0, o.width, o.height); q.drawImage(a, p, p); return o }
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) { q.save(); q.translate(p + (x === 0 ? 0 : x < 0 ? 0 : 2 * a.width), p + (y === 0 ? 0 : y < 0 ? 0 : 2 * a.height)); q.scale(x ? -1 : 1, y ? -1 : 1); q.drawImage(a, 0, 0); q.restore() } return o
+}
+const invert = (c: HTMLCanvasElement) => { const g = c.getContext('2d')!; g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over'; return c }
+async function ready(d: BookDesign) { await fontsReady(); await picsReady(d.els.map((e) => e.src)) }
+
+/** Cover file: the artwork, one black plate for each foil colour, the inside covers, and a folding guide. */
+export async function coverPdf(d: BookDesign, order: string, dpi = 300) {
+  await ready(d); const k = dpi / 25.4, S = SIZES[d.size], pdf = await PDFDocument.create(), foils = [...new Set(d.els.filter((e) => e.finish !== 'print').map((e) => e.finish))]; pdf.setTitle(`${order} cover`)
+  const add = async (c: HTMLCanvasElement, w: number, h: number, png = false) => { const im = png ? await pdf.embedPng(await jpg(c, true)) : await pdf.embedJpg(await jpg(c)); const p = pdf.addPage([w * MM, h * MM]); p.drawImage(im, { x: 0, y: 0, width: w * MM, height: h * MM }); c.width = c.height = 0; return p }
+  const wrap = d.binding === 'sewn', pad = wrap ? TURN_IN : BLEED, sp = spineMm(d), W = wrap ? S.w * 2 + sp + pad * 2 : 0, H = S.h + pad * 2
+  const sheet = (mode: 'print' | 'mask', foil?: Finish) => { const c = cv(W * k, H * k), g = c.getContext('2d')!; const back = withBleed(d, 'back', k, pad, mode, foil), front = withBleed(d, 'front', k, pad, mode, foil), spine = withBleed(d, 'spine', k, pad, mode, foil); if (mode === 'mask') { g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height) } g.drawImage(back, 0, 0); g.drawImage(front, (S.w + sp) * k, 0); g.drawImage(spine, pad * k, 0, spine.width - 2 * pad * k, spine.height, (pad + S.w - 7) * k, 0, spine.width - 2 * pad * k, spine.height); return c }
+  const box = (p: any, w: number, h: number) => { p.setTrimBox(pad * MM, pad * MM, (w - pad * 2) * MM, (h - pad * 2) * MM); p.setBleedBox(0, 0, w * MM, h * MM) }
+  if (wrap) { box(await add(sheet('print'), W, H), W, H); for (const f of foils) if (d.els.some((e) => e.finish === f && e.side !== 'inside')) await add(invert(sheet('mask', f)), W, H, true) }
+  else for (const s of ['front', 'back'] as const) { const w = S.w + pad * 2; box(await add(withBleed(d, s, k, pad, 'print'), w, H), w, H); for (const f of foils) if (d.els.some((e) => e.finish === f && e.side === s)) await add(invert(withBleed(d, s, k, pad, 'mask', f)), w, H, true) }
+  const iw = S.w + BLEED * 2, ih = S.h + BLEED * 2; box(await add(withBleed(d, 'inside', k, BLEED, 'print'), iw, ih), iw, ih); for (const f of foils) if (d.els.some((e) => e.finish === f && e.side === 'inside')) await add(invert(withBleed(d, 'inside', k, BLEED, 'mask', f)), iw, ih, true)
+  await add(guide(d, order, foils), 297, 210); return new Blob([(await pdf.save()) as any], { type: 'application/pdf' })
+}
+/** One landscape A4 with sizes, folds and every part, for the person at the binding table. */
+function guide(d: BookDesign, order: string, foils: Finish[]) {
+  const k = 6, c = cv(297 * k, 210 * k), g = c.getContext('2d')!; g.scale(k, k); g.fillStyle = '#fff'; g.fillRect(0, 0, 297, 210); const S = SIZES[d.size], sp = spineMm(d), wrap = d.binding === 'sewn', tw = S.w * 2 + (wrap ? sp : 12), z = Math.min(180 / tw, 120 / S.h), x0 = 14, y0 = 30, T = (s: string, x: number, y: number, mm = 3.6, b = false) => { g.fillStyle = '#2a1018'; g.font = `${b ? 800 : 500} ${mm}px "Figtree Variable"`; g.textAlign = 'left'; g.fillText(s, x, y) }
+  T(`${order}   Making guide`, 14, 18, 7, true); const side = (s: Side, x: number, w: number) => { const q = sideSize(d, s); g.save(); g.translate(x, y0); g.beginPath(); g.rect(0, 0, w * z, S.h * z); g.clip(); g.scale(z, z); drawSide(g, d, s, 'ink'); void q; g.restore(); g.strokeStyle = '#2a1018'; g.lineWidth = .3; g.strokeRect(x, y0, w * z, S.h * z) }; side('back', x0, S.w); if (wrap) { side('front', x0 + (S.w + sp) * z, S.w); g.save(); g.translate((S.w - 7) * z + x0 - x0, 0); side('spine', x0, sp + 14); g.restore() } else side('front', x0 + (S.w + 12) * z, S.w)
+  const yb = y0 + S.h * z + 8; T(`Back ${S.w} mm`, x0, yb); if (wrap) T(`Spine ${sp.toFixed(1)} mm`, x0 + (S.w - 14) * z, yb + 6); T(`Front ${S.w} mm`, x0 + (S.w + (wrap ? sp : 12)) * z, yb); T(`Height ${S.h} mm. ${wrap ? `Turn-in ${TURN_IN} mm on all sides. Spine strip covers 7 mm of each board.` : `Bleed ${BLEED} mm. Wire on the left of the front, 3:1 pitch.`}`, x0, yb + 13)
+  T(`Page 1: artwork. ${foils.length ? 'Black plates: foil ' + foils.join(', ') + '.' : 'No foil.'} Last sheet before this guide: inside covers, print twice.`, x0, yb + 20)
+  let y = 32; const X = 205; T('Parts', X, y, 5, true); y += 8; for (const b of bom(d)) { T(`${b.qty > 1 ? b.qty + ' × ' : ''}${DEFAULT_OPTIONS.find((o) => o.id === b.id)?.name ?? b.id}`, X, y); y += 5.4 } y += 4; T('Page stack, top to bottom', X, y, 5, true); y += 7; for (const s of d.sections) { T(`${s.pages} pages  ${PAGES[s.type].name}`, X, y); y += 5.4 } T(`${pageCount(d)} pages, ${d.paper.gsm} g ${d.paper.tone}`, X, y, 3.6, true); y += 9; const e = d.extras; T('Colours', X, y, 5, true); y += 7; for (const [n, v] of [['Elastic', e.elastic], ['Ribbon', e.ribbon], ['Pen', e.pen], ['Page edges', e.edges], ['Charm', e.charm && `${e.charm.shape}, ${e.charm.metal}, enamel ${d.accent}`], ['Corners', e.corners], ['Wire', wrap ? null : d.wire]] as [string, string | null][]) if (v) { if (v.startsWith('#')) { g.fillStyle = v; g.fillRect(X, y - 3.4, 6, 4.2); g.strokeStyle = '#999'; g.lineWidth = .1; g.strokeRect(X, y - 3.4, 6, 4.2) } T(`${n}: ${v}`, X + 8, y); y += 5.4 } return c
+}
+/** Inside pages in reading order. Each layout is stored once, so even 320 pages stay a small file. */
+export async function pagesPdf(d: BookDesign, order: string, dpi = 300) {
+  await fontsReady(); const k = dpi / 25.4, S = SIZES[d.size], pdf = await PDFDocument.create(), W = S.w + BLEED * 2, H = S.h + BLEED * 2, made = new Map<string, any>(); pdf.setTitle(`${order} pages`); let n = 0
+  for (const s of d.sections) for (let i = 0; i < s.pages; i++) { const right = n % 2 === 0, key = s.type + right; if (!made.has(key)) { const c = cv(W * k, H * k), g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.scale(k, k); g.translate(BLEED, BLEED); drawPage(g, s.type, S.w, S.h, d.accent, d.paper.tone, right, false, 1, d.lang); made.set(key, await pdf.embedPng(await jpg(c, true))) } const p = pdf.addPage([W * MM, H * MM]); p.drawImage(made.get(key), { x: 0, y: 0, width: W * MM, height: H * MM }); p.setTrimBox(BLEED * MM, BLEED * MM, S.w * MM, S.h * MM); n++ }
+  return new Blob([(await pdf.save()) as any], { type: 'application/pdf' })
+}
+/** Vision boards: every paper piece on its own page at its real size, then a picture of the board with positions. */
+export async function boardPdf(d: BoardDesign, order: string) {
+  const { Board } = await import('../engine/board.ts'), { picture } = await import('../engine/show.ts'); await fontsReady(); await picsReady(d.items.map((i) => i.src)); const b = new Board(d, () => {}), pdf = await PDFDocument.create(), names = (t: string) => DEFAULT_OPTIONS.find((o) => o.id === 'b.' + t)?.name ?? t; pdf.setTitle(`${order} board`)
+  for (const i of d.items) { if (!['photo', 'quote', 'note', 'word', 'motif', 'calendar'].includes(i.type)) continue; const a = b.art(i.id, 300); if (!a) continue; const im = await pdf.embedPng(await jpg(a.c, true)), w = a.mm, h = (a.mm * a.c.height) / a.c.width, p = pdf.addPage([(w + 10) * MM, (h + 10) * MM]); p.drawImage(im, { x: 5 * MM, y: 5 * MM, width: w * MM, height: h * MM }); p.setTrimBox(5 * MM, 5 * MM, w * MM, h * MM) } b.dispose()
+  const k = 6, c = cv(297 * k, 210 * k), g = c.getContext('2d')!, pic = new Image(); pic.src = await picture(d, 'face', 1400, 1100, '#ffffff'); await pic.decode(); g.scale(k, k); g.fillStyle = '#fff'; g.fillRect(0, 0, 297, 210); g.drawImage(pic, 8, 26, 210, 165); g.fillStyle = '#2a1018'; g.font = '800 7px "Figtree Variable"'; g.fillText(`${order}   Board guide`, 14, 18); let y = 32; g.font = '500 3.6px "Figtree Variable"'; for (const q of bom(d)) { g.fillText(`${q.qty > 1 ? q.qty + ' × ' : ''}${DEFAULT_OPTIONS.find((o) => o.id === q.id)?.name ?? q.id}`, 224, y); y += 5.6 } y += 4; for (const i of d.items) { if (y > 204) break; g.fillText(`${names(i.type)}: ${Math.round(i.x * 100)}% across, ${Math.round(i.y * 100)}% down${i.rot ? `, ${Math.round(i.rot)}°` : ''}`, 224, y); y += 4.8 }
+  const im = await pdf.embedJpg(await jpg(c)), p = pdf.addPage([297 * MM, 210 * MM]); p.drawImage(im, { x: 0, y: 0, width: 297 * MM, height: 210 * MM }); return new Blob([(await pdf.save()) as any], { type: 'application/pdf' })
+}
