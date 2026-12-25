@@ -145,3 +145,4 @@ h1,h2,h3,.logo,.todo b{font-variant-numeric:lining-nums}
 .item .item{background:#fff!important}.item .item .mini{background:var(--pale)}
 .chip.foil-gold[aria-pressed=true]{background:linear-gradient(110deg,#f3cf7b,#fff0c4 45%,#dba53f)}.chip.foil-silver[aria-pressed=true]{background:linear-gradient(110deg,#d3d6dc,#fff 45%,#b4b8c0)}.chip.foil-rose[aria-pressed=true]{background:linear-gradient(110deg,#efbcab,#ffeae3 45%,#d59280)}.chip.foil-holo[aria-pressed=true]{background:linear-gradient(110deg,#a7ddff,#d9c2ff,#ffc4e4,#fff0b9,#b5f5d8)}
 @media(max-width:899px){.buy.sticky{margin-inline:-16px;padding-inline:16px}}
+.stages>li{flex:none}
