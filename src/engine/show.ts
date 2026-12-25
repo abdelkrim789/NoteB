@@ -50,7 +50,7 @@ let snap: Show | null = null, queue: Promise<unknown> = Promise.resolve()
 /** Takes a still picture of a design. One hidden stage is reused for all of them. */
 export function picture(d: Design, view: View = 'closed', w = 640, h = 720, bg: string | null = null): Promise<string> {
   const job = queue.then(async () => {
-    const { fontsReady, picsReady } = await import('../art/render.ts'); await loadProps().catch(() => {}); await fontsReady(); await picsReady(d.kind === 'board' ? d.items.map((i) => i.src) : d.els.map((e) => e.src))
+    const { artPics, fontsReady, picsReady } = await import('../art/render.ts'); await loadProps().catch(() => {}); await fontsReady(); await picsReady(d.kind === 'board' ? d.items.map((i) => i.src) : [...artPics(d), ...d.sections.flatMap((s) => s.page?.blocks.map((b) => b.src) ?? [])])
     if (snap && (snap.stage.w !== w || snap.stage.h !== h)) { snap.dispose(); snap = null } snap ??= new Show(null, { size: [w, h] }); if (snap.model) { snap.stage.remove(snap.model); snap.model = null } snap.view = view; snap.pad = view === 'closed' && d.kind !== 'board' && d.extras.charm ? 1.2 : 1.12; snap.set(d, true); const b = snap.book; if (b && view === 'open') { b.spread = Math.min(2, b.spreads - 1); b.goto(b.spread); (b as any).buildOpen() }
     for (const q of [snap.model!]) { for (let i = 0; i < 70; i++) q.tick(.05, snap.stage) } snap.frame(true); snap.stage.settle(); snap.stage.render(); snap.stage.render()
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h) } g.drawImage(snap.stage.r.domElement, 0, 0); return c.toDataURL(bg ? 'image/jpeg' : 'image/webp', .86)

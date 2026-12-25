@@ -57,3 +57,10 @@ To go live, use any host that runs Node and keeps a folder between restarts, wit
 | `src/engine/` | 3D models and motion |
 | `src/art/` | Patterns, drawings, page layouts, print files |
 | `src/studio/`, `src/shop/`, `src/admin/` | The screens |
+
+## What clients can make themselves
+
+- **Covers** (`src/art/maker.ts`): from photos, or from a name, a mood and favourite things. `PHOTO` and `WORDS` hold the layouts, `MOODS` the colours and fonts. Add a layout there and it appears in the studio and, for names, on the home page.
+- **Drawings** (`src/art/ink.ts`) are kept as strokes, so they print sharp at any size and can be stamped in foil.
+- **Patterns** (`src/art/tile.ts`), **pages** (`own` in `src/art/pages.ts`, blocks in `shared/catalog.ts`) and **boards** (`boardIdeas` in `src/art/maker.ts`).
+- **Photo looks and cut-outs** (`src/art/photo.ts`) run on the client's own device and cost nothing per use. The cut-out loads about 3 MB the first time. It uses the small U-2-Net model (Apache-2.0, github.com/xuebinqin/U-2-Net) with TensorFlow.js (Apache-2.0). `tools/convert-cutout.py` makes its two files in `public/models`.

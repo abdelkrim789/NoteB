@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { BoardDesign, BookDesign, Side } from '../../shared/types.ts'
+import type { BoardDesign, BookDesign, Section, Side } from '../../shared/types.ts'
 import { drawSide, sideSize } from '../art/render.ts'
 import { drawPage } from '../art/pages.ts'
 import { rng } from '../art/patterns.ts'
@@ -62,9 +62,9 @@ export class SideTex {
   }
   dispose() { this.map.dispose(); this.orm.dispose() }
 }
-export function pageTex(d: BookDesign, type: string, right: boolean, px = 900) {
+export function pageTex(d: BookDesign, sec: Section, right: boolean, px = 900, onPic?: () => void) {
   const s = sideSize(d, 'front'), k = px / s.h, c = canvas(s.w * k, px), g = c.getContext('2d')!
-  g.scale(k, k); drawPage(g, type, s.w, s.h, d.accent, d.paper.tone, right, true, 2, d.lang)
+  g.scale(k, k); drawPage(g, sec.type, s.w, s.h, d.accent, d.paper.tone, right, true, 2, d.lang, sec.page, onPic)
   const e = g.createLinearGradient(right ? 0 : s.w, 0, right ? s.w * .16 : s.w * .84, 0); e.addColorStop(0, 'rgba(60,30,35,.2)'); e.addColorStop(1, 'rgba(60,30,35,0)'); g.fillStyle = e; g.fillRect(0, 0, s.w, s.h)
   return tex(c)
 }

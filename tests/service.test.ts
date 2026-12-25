@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { makeService, MemoryStore, phone, type Ctx } from '../shared/service.ts'
-import { bom, designPrice, newBoard, newBook } from '../shared/catalog.ts'
+import { bom, checkDesign, designPrice, newBoard, newBook } from '../shared/catalog.ts'
 import type { CartLine, Option, Product } from '../shared/types.ts'
 
 const addr = { name: 'Lina', phone: '+213 550 12 34 56', email: '', zone: 'alger', city: 'Hydra', street: '1 rue A', note: '' }
@@ -35,3 +35,15 @@ test('gift box prices and stocks what is inside', async () => { const x = await 
 test('broken designs are refused', async () => { const x = await shop(); for (const bad of [{ size: 'constructor' }, { sections: [{ id: 'a', type: 'lined', pages: 16 }] }, { els: [{ type: 'photo', side: 'front', finish: 'print', x: 0, y: 0, size: 1, rot: 0, color: '#ffffff', src: 'https://evil.example/x.png' }] }]) await assert.rejects(buy(x, [{ ...custom(), design: { ...newBook('notebook'), ...bad } as any }])) })
 test('a gift box takes a custom book, uses its parts and cannot hold more than four', async () => { const x = await shop(), box = { color: '#5b0f2b', ribbon: '#ffc9d6', note: 'hi', to: 'L' }, before = x.db.get<Option>('options', 'pages.100')!.stock!; await buy(x, [{ id: 'g', type: 'gift', qty: 1, title: '', image: '', box, children: [custom(), ready()] }]); const o = (await all(x)).orders[0]; assert.equal(o.items[0].children![0].design!.kind, 'notebook'); assert.ok(x.db.get<Option>('options', 'pages.100')!.stock! < before); await assert.rejects(buy(x, [{ id: 'g', type: 'gift', qty: 1, title: '', image: '', box, children: Array.from({ length: 5 }, () => ready()) }]), /one to four/) })
 test('board pieces need their own ids', async () => { const x = await shop(), it = { type: 'pin', x: .5, y: .5, scale: 1, rot: 0, color: '#e4344f' }, order = (items: any[]) => buy(x, [{ id: 'b', type: 'custom', qty: 1, title: 'Board', image: '', design: newBoard({ items }) }]); await assert.rejects(order([it]), /items/); await assert.rejects(order([{ ...it, id: 'a' }, { ...it, id: 'a' }]), /items/); await order([{ ...it, id: 'a' }, { ...it, id: 'b' }]) })
+
+test('a design made by the client: own pattern, drawing, photos and page are checked, priced and stored', () => {
+  const ink = { sym: 8, ratio: 1, s: [{ c: '#5b0f2b', w: 20, b: 'nib', p: [100, 100, 400, 500] }] }, src = '/uploads/a1.webp'
+  const make = (): any => { const d: any = newBook('notebook'); d.sides.front = { color: '#ffc9d6', pattern: 'own', ink: ['#e4344f'], scale: 1, tile: { lay: 'ring', gap: 1, bits: [{ motif: 'star' }, { text: 'Lina', font: 'Pacifico' }, { ink }, { src, ratio: 1, cut: true }] } }
+    d.els = [{ id: 'p', side: 'front', type: 'photo', src, ratio: 1, x: .5, y: .5, size: .5, rot: 0, color: '#5b0f2b', finish: 'print', mask: 'heart', look: 'duo', tone: '#ffc9d6', edge: '#ffffff', zoom: 2, px: 1, py: -1 }, { id: 'i', side: 'back', type: 'draw', ink, x: .5, y: .5, size: .5, rot: 0, color: '#5b0f2b', finish: 'gold' }]
+    d.sections = [{ id: 'o', type: 'own', pages: 96, page: { title: 'My day', blocks: [{ id: 'a', type: 'tasks', h: 8 }, { id: 'b', type: 'photo', h: 8, src: '/uploads/b2.jpg' }] } }]; return d }
+  const d = make(); checkDesign(d); const q = (id: string) => bom(d).find((b) => b.id === id)?.qty
+  assert.equal(q('photo'), 2, 'the same photo on the cover and in the pattern is paid once'); assert.equal(q('foil'), 1); assert.equal(q('layout'), 6)
+  const bad = (f: (d: any) => void) => { const x = structuredClone(make()); f(x); assert.throws(() => checkDesign(x)) }
+  bad((x) => { x.sides.front.tile.bits[3].src = 'https://evil.example/x.png' }); bad((x) => { delete x.sides.front.tile }); bad((x) => { x.els[1].ink.s[0].p = [1.5, 2] }); bad((x) => { delete x.els[1].ink }); bad((x) => { x.els[0].look = 'x' }); bad((x) => { x.sections[0].page.blocks[0].h = 24 }); bad((x) => { delete x.sections[0].page }); bad((x) => { x.sections[0].page.blocks[1].src = 'javascript:1' })
+  const b: any = newBoard({ items: [{ id: 'd', type: 'draw', ink, x: .5, y: .5, scale: 1, rot: 0, color: '#ffffff' }, { id: 'c', type: 'photo', look: 'cut', src, ratio: 1.2, x: .2, y: .5, scale: 1, rot: 0, color: '#ffffff' }] as any }); checkDesign(b); assert.ok(bom(b).some((x) => x.id === 'b.motif')); assert.ok(!bom(b).some((x) => x.id === 'b.draw'))
+})

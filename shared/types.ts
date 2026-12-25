@@ -4,13 +4,26 @@ export type Finish = 'print' | 'gold' | 'silver' | 'rose' | 'holo'
 export type Side = 'front' | 'back' | 'spine' | 'inside'
 
 /** The printed background of one side of a book. */
-export interface Art { color: string; pattern: string | null; ink: string[]; scale: number }
+export interface Art { color: string; pattern: string | null; ink: string[]; scale: number
+  /** the client's own pattern, used when `pattern` is 'own' */
+  tile?: Tile }
+
+/** One finger or pen stroke. Points are x, y pairs in thousandths of the drawing's width. */
+export interface Stroke { c: string; w: number; b: 'pen' | 'nib' | 'marker' | 'dots'; p: number[] }
+/** A drawing made by the client. `sym` repeats every stroke around the middle, like a kaleidoscope. */
+export interface Ink { s: Stroke[]; sym: number; ratio: number }
+/** One thing that repeats in the client's own pattern. */
+export interface TileBit { motif?: string; text?: string; font?: string; src?: string; ratio?: number; cut?: boolean; ink?: Ink }
+export interface Tile { bits: TileBit[]; lay: 'toss' | 'grid' | 'brick' | 'rows' | 'ring'; gap: number }
+
+export type PhotoShape = 'none' | 'circle' | 'arch' | 'rounded' | 'heart' | 'flower' | 'blob' | 'stamp' | 'polaroid'
+export type PhotoLook = 'mono' | 'duo' | 'poster' | 'dots' | 'line'
 
 /** Something placed on a side: words, a drawn motif or a client's photo. x/y are 0..1 of that side. */
 export interface El {
   id: string
   side: Side
-  type: 'text' | 'motif' | 'photo'
+  type: 'text' | 'motif' | 'photo' | 'draw'
   x: number
   y: number
   /** width as a fraction of the side's width (for text: font size as a fraction of width) */
@@ -25,10 +38,29 @@ export interface El {
   motif?: string
   src?: string
   ratio?: number
-  mask?: 'none' | 'circle' | 'arch' | 'rounded'
+  mask?: PhotoShape
+  /** the frame's height divided by its width, when it differs from the photo's own */
+  box?: number
+  /** the photo covers the whole side: dragging moves the picture inside it */
+  fill?: boolean
+  /** how far the photo is enlarged inside its frame, and where it sits: -1..1 */
+  zoom?: number
+  px?: number
+  py?: number
+  look?: PhotoLook
+  /** light colour of a two-colour look; `color` is the dark one */
+  tone?: string
+  /** the background was removed, so the photo has its own outline */
+  cut?: boolean
+  /** colour of the paper border around a photo */
+  edge?: string | null
+  ink?: Ink
 }
 
-export interface Section { id: string; type: string; pages: number }
+export interface PageBlock { id: string; type: string; h: number; label?: string; src?: string; ratio?: number; ink?: Ink; motif?: string }
+export interface OwnPage { title: string; blocks: PageBlock[] }
+/** `page` holds the client's own layout, used when `type` is 'own'. */
+export interface Section { id: string; type: string; pages: number; page?: OwnPage }
 
 export interface BookDesign {
   kind: 'notebook' | 'planner'
@@ -59,7 +91,7 @@ export type Metal = 'gold' | 'silver' | 'rose' | 'black'
 
 export interface BoardItem {
   id: string
-  type: 'photo' | 'quote' | 'note' | 'word' | 'tape' | 'pin' | 'lights' | 'calendar' | 'sprig' | 'motif' | 'clip'
+  type: 'photo' | 'quote' | 'note' | 'word' | 'tape' | 'pin' | 'lights' | 'calendar' | 'sprig' | 'motif' | 'clip' | 'draw'
   x: number
   y: number
   scale: number
@@ -70,6 +102,9 @@ export interface BoardItem {
   motif?: string
   src?: string
   ratio?: number
+  /** photos: a square print with a caption, a plain print, or cut out like a sticker */
+  look?: 'polaroid' | 'plain' | 'cut'
+  ink?: Ink
 }
 export interface BoardDesign {
   kind: 'board'

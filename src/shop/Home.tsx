@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, PhoneCall, Printer, Truck, Wand2 } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, Images, PenLine, PhoneCall, Printer, RefreshCw, Truck, Wand2 } from 'lucide-react'
 import type { BookDesign, Product } from '../../shared/types.ts'
 import { art, newBook, PAGES } from '../../shared/catalog.ts'
 import { Show } from '../engine/show.ts'
@@ -7,8 +7,9 @@ import { calm } from '../engine/stage.ts'
 import { fontsReady } from '../art/render.ts'
 import { PATTERNS } from '../art/patterns.ts'
 import { getLang, go, img, money, t, useShop, w } from '../core.ts'
-import { A, partName, PatternPic } from '../ui/bits.tsx'
-import { useStudio } from '../studio/state.ts'
+import { A, partName, PatternPic, SidePic } from '../ui/bits.tsx'
+import { coverIdeas, dress, ideaOn, type Wish } from '../art/maker.ts'
+import { ask, useStudio } from '../studio/state.ts'
 
 const COVERS: [string, string, string, string][] = [['cutouts', '#ffc9d6', '#5b0f2b', '#e4344f'], ['zellige', '#0f5e78', '#ffb03a', '#0f5e78'], ['meadow', '#123c36', '#ffc9d6', '#2f6b4f'], ['night', '#2b2f77', '#ffe169', '#7a5cc0'], ['citrus', '#a9d3ee', '#ffe169', '#2f6b4f'], ['sunrays', '#ffb03a', '#5b0f2b', '#e4344f']]
 const ROOM = ['#ffc9d6', '#b9dbe6', '#bfe0cb', '#d4d2f3', '#ffe7a3', '#ffd59a']
@@ -29,9 +30,19 @@ export function Home() {
   const heads: [string, string][] = [['Your notebook, built piece by piece', 'Pick the cover, stack the pages, clip on a charm. You see it in 3D, we print it and bring it to your door.'], ['Every layer is yours to change', 'Touch any part to swap it. Dotted on top, weekly in the middle, habits at the end: it is your stack.'], ['Then open it and turn the pages', 'What you see is what we print, down to the last line.']]
   return <><div className="hero" ref={wrap} style={{ '--room': ROOM[cover] } as any}><div className="hero-pin"><div className="hero-stage" ref={stage}><div className="tags" ref={tags} /></div><div className="hero-words"><div key={step} className="swap"><h1>{t(heads[step][0])}</h1><p>{t(heads[step][1])}</p></div><div className="hero-go"><button className="cta" onClick={() => open()}><Wand2 size={19} />{t('Start building')}</button><A to="shop" className="ghosty">{t('See ready-made')}</A></div></div><div className="hero-covers" role="group" aria-label={t('Try a cover')}>{COVERS.map(([p, g], i) => <button key={p} aria-pressed={cover === i} aria-label={t(PATTERNS[p].name)} onClick={() => setCover(i)}><PatternPic id={p} color={g} ink={[]} scale={.7} /></button>)}</div></div></div>
     <section className="three"><h2>{t('What are we making?')}</h2>{([['notebook', 'Notebook', 'Sewn or wire bound, 18 kinds of pages', 'cut-paper-garden-x'], ['planner', 'Planner', 'Months, weeks, habits, budget, in your language', 'sunrise-planner-x'], ['board', 'Vision board', 'Pin photos, words and lights on a real board', 'grow-board']] as const).map(([k, n, s, i]) => <A key={k} to={'build/' + k} className={'field-' + k}><div><h3>{t(n)}</h3><p>{t(s)}</p><span className="round"><ArrowRight className="flip" size={22} /></span></div><img src={img(`products/${i}.webp`)} alt="" loading="lazy" /></A>)}</section>
+    <NameCovers />
     <section className="shelfs"><div className="hd"><h2>{t('Ready on the shelf')}</h2><A to="shop">{t('See all')}<ArrowRight className="flip" size={18} /></A></div><div className="shelf">{best.map((p) => <Card key={p.id} p={p} />)}</div></section>
     <section className="giftband"><div><h2>{t('Pack a gift box, watch it close')}</h2><p>{t('Drop in up to four notebooks, write the card, choose the ribbon. The lid closes in front of you and we send it just like that.')}</p><A to="gift" className="cta alt">{t('Make a gift box')}</A></div><img src={img('products/gift-box.webp')} alt={t('An open gift box with two notebooks and a card')} loading="lazy" /></section>
     <section className="how"><h2>{t('How an order goes')}</h2><ol>{([[Wand2, 'You build it', 'Or pick one from the shelf. No account needed.'], [PhoneCall, 'We call you', 'To confirm the order and the address before anything is printed.'], [Printer, 'We print and bind', 'Your exact file, checked by hand. Around {d} days.'], [Truck, 'You pay at the door', 'Cash on delivery, at home or at a pickup office, in all 69 wilayas.']] as const).map(([I, a, b]) => <li key={a}><I size={30} strokeWidth={1.6} /><h3>{t(a)}</h3><p>{t(b, { d: catalog!.settings.makeDays })}</p></li>)}</ol></section></>
+}
+/** Type a name, and covers with that name appear. A tap opens the studio with the chosen one on the book. */
+function NameCovers() {
+  const lang = getLang(), first = lang === 'ar' ? 'ياسمين' : 'Yasmine', [name, setName] = useState(''), [seed, setSeed] = useState(0), word = name.trim() || first
+  const base = useMemo(() => newBook('notebook', { extras: { elastic: null, ribbon: '#e4344f', pocket: false, pen: null, charm: null, corners: null, edges: null, stickers: false } }), [])
+  const list = useMemo(() => (['joy', 'soft', 'night', 'bold', 'nature', 'calm'] as const).flatMap((mood, i) => { const w: Wish = { shots: [], word, line: '', loves: [], mood }; return coverIdeas(base, w, seed + 1, 10).slice(i, i + 1).map((c) => ({ c, w })) }), [word, seed]), shown = useMemo(() => list.map(({ c }) => { const d = structuredClone(base); c.make(d); return d }), [list])
+  const start = (m: string) => { ask.maker = m; go('build/notebook') }
+  return <section className="names"><div className="names-in"><h2>{t('A cover that is only yours')}</h2><p>{t('Write your name and choose one. Or use your own photos, your drawing, your pattern.')}</p><label className="field"><span>{t('Your name')}</span><input id="home-name" value={name} maxLength={24} dir="auto" placeholder={first} onChange={(e) => setName(e.target.value)} /></label><div className="adds"><button className="chip hot" onClick={() => start('photo')}><Images size={18} />{t('From my photos')}</button><button className="chip" onClick={() => start('draw')}><PenLine size={18} />{t('Draw it by hand')}</button><button className="chip" onClick={() => setSeed(seed + 1)}><RefreshCw size={17} />{t('More ideas')}</button></div></div>
+    <div className="names-list">{list.map(({ c, w: q }, i) => <button key={c.key + q.mood} aria-label={t('Cover {n}', { n: i + 1 })} onClick={() => { ask.make = (d) => { ideaOn(d, 'front', c); dress(d, q) }; go('build/notebook') }}><SidePic d={shown[i]} w={170} /></button>)}</div></section>
 }
 export function Card({ p }: { p: Product }) { const out = p.stock < 1; return <A to={'p/' + p.slug} className="pcard" aria-label={w(p.title)}><div className="pic" style={{ '--tone': p.design.kind === 'board' ? '#f3d9bd' : soft(p.design.sides.front.color) } as any}><img src={img(p.image)} alt="" loading="lazy" /><img className="two" src={img(p.image2)} alt="" loading="lazy" />{out ? <em>{t('Sold out')}</em> : p.tags.includes('new') ? <em>{t('New')}</em> : p.compareAt ? <em>−{Math.round((1 - p.price / p.compareAt) * 100)}%</em> : null}</div><b>{w(p.title)}</b><small>{p.design.kind === 'board' ? t('Vision board') : p.design.sections.map((s) => t(PAGES[s.type].name)).join(' + ')}</small><strong>{money(p.price)}{p.compareAt && <s>{money(p.compareAt)}</s>}</strong></A> }
 export function soft(h: string) { const n = parseInt(h.slice(1), 16), f = (v: number) => Math.round(v + (255 - v) * .66); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})` }

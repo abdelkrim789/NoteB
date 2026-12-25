@@ -5,19 +5,24 @@ import { PATTERNS } from '../art/patterns.ts'
 import { getLang, keep, t } from '../core.ts'
 
 export type Kind = 'notebook' | 'planner' | 'board'
-interface S { kind: Kind; d: Design; past: Design[]; next: Design[]; sel: string | null; tab: string; side: Side; title: string; last: string; stamp: number
-  open(kind: Kind, from?: Design, title?: string): void; edit(f: (d: any) => void, key?: string): void; undo(): void; redo(): void; pick(id: string | null): void; setTab(t: string): void; setSide(s: Side): void }
+interface S { kind: Kind; d: Design; past: Design[]; next: Design[]; sel: string | null; tab: string; side: Side; title: string; last: string; stamp: number; base: Design | null
+  open(kind: Kind, from?: Design, title?: string): void; edit(f: (d: any) => void, key?: string): void; trial(f: (d: any) => void): void; settle(keep: boolean): void; undo(): void; redo(): void; pick(id: string | null): void; setTab(t: string): void; setSide(s: Side): void }
 const draft = (k: Kind) => 'nb.draft.' + k
 function start(kind: Kind): Design { try { const d = JSON.parse(keep.get(draft(kind)) ?? 'null'); if (d) { checkDesign(d); return d } } catch { /* start fresh */ } return fresh(kind) }
 export function fresh(kind: Kind): Design { const l = getLang(); if (kind === 'board') return newBoard({ items: [{ id: uid(), type: 'photo', x: .24, y: .38, scale: 1.2, rot: -4, color: '#a9d3ee', motif: 'mountain', text: '' }, { id: uid(), type: 'pin', x: .24, y: .22, scale: 1, rot: 0, color: '#e4344f' }, { id: uid(), type: 'quote', x: .58, y: .4, scale: 1.3, rot: 2, color: '#5b0f2b', text: t('This is my year') }] }); return newBook(kind, kind === 'planner' ? { lang: l, accent: '#0f5e78', sides: { front: art('#ffb03a', 'sunrays'), back: art('#ffb03a'), spine: art('#5b0f2b'), inside: art('#ff7a59') }, extras: { elastic: '#5b0f2b', ribbon: '#e4344f', pocket: false, pen: null, charm: null, corners: null, edges: null, stickers: false } } : { lang: l, sides: { front: art('#ffc9d6', 'cutouts'), back: art('#ffc9d6'), spine: art('#5b0f2b'), inside: art('#ffb03a') } }) }
 /** Set while the owner designs a product for the shelf: the studio then hands the design back instead of selling it. */
 export const shelf: { job: null | { product: any }; done: any } = { job: null, done: null }
+/** What another page asks the studio to do when it opens: open a maker, or put a finished cover on the book. */
+export const ask: { maker: string | null; make: ((d: any) => void) | null } = { maker: null, make: null }
 let saveT = 0
 export const useStudio = create<S>((set, get) => ({
-  kind: 'notebook', d: newBook(), past: [], next: [], sel: null, tab: 'look', side: 'front', title: '', last: '', stamp: 0,
-  open(kind, from, title = '') { const d = from ? structuredClone(from) : start(kind); set({ kind, d, past: [], next: [], sel: null, tab: 'look', side: 'front', title, last: '' }) },
+  kind: 'notebook', d: newBook(), past: [], next: [], sel: null, tab: 'look', side: 'front', title: '', last: '', stamp: 0, base: null,
+  open(kind, from, title = '') { const d = from ? structuredClone(from) : start(kind); set({ kind, d, past: [], next: [], sel: null, tab: 'look', side: 'front', title, last: '', base: null }) },
   /** Edits with the same key within a second, such as dragging a slider, count as one step for undo. */
   edit(f, key = '') { const s = get(), d = structuredClone(s.d), now = Date.now(); f(d); const merge = key && key === s.last && now - s.stamp < 1000; set({ d, past: merge ? s.past : [...s.past.slice(-79), s.d], next: [], last: key, stamp: now }); clearTimeout(saveT); saveT = window.setTimeout(() => shelf.job || keep.set(draft(get().kind), JSON.stringify(get().d)), 400) },
+  /** Tries something on the model. Every new try starts again from the same design, and all of them are one step for undo. */
+  trial(f) { const s = get(), base = s.base ?? s.d, d = structuredClone(base); f(d); set({ d, base, past: s.base ? s.past : [...s.past.slice(-79), base], next: [], last: '' }) },
+  settle(ok) { const s = get(); if (!s.base) return; if (ok) { set({ base: null, last: '' }); if (!shelf.job) keep.set(draft(s.kind), JSON.stringify(s.d)) } else set({ d: s.base, base: null, past: s.past.slice(0, -1), last: '' }) },
   undo() { const s = get(), p = s.past.at(-1); if (p) set({ d: p, past: s.past.slice(0, -1), next: [s.d, ...s.next], last: '' }) },
   redo() { const s = get(), n = s.next[0]; if (n) set({ d: n, next: s.next.slice(1), past: [...s.past, s.d], last: '' }) },
   pick(sel) { set({ sel }) }, setTab(tab) { set({ tab }) }, setSide(side) { set({ side }) },

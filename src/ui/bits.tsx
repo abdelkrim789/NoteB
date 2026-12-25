@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X, Minus, Plus } from 'lucide-react'
-import type { Design } from '../../shared/types.ts'
+import type { BookDesign, Design, OwnPage, Side } from '../../shared/types.ts'
 import { Show, type View } from '../engine/show.ts'
-import { fontsReady } from '../art/render.ts'
+import { artPics, drawSide, fontsReady, picsReady, sideSize } from '../art/render.ts'
 import { PATTERNS } from '../art/patterns.ts'
 import { drawMotif } from '../art/motifs.ts'
 import { drawPage } from '../art/pages.ts'
@@ -14,7 +14,10 @@ export function A({ to, children, ...p }: { to: string; children: ReactNode; cla
 export function Draw({ w, h, k, draw, className }: { w: number; h: number; k: string; draw: (c: CanvasRenderingContext2D) => void; className?: string }) { const r = useRef<HTMLCanvasElement>(null); useEffect(() => { const c = r.current!, q = 2; c.width = w * q; c.height = h * q; const g = c.getContext('2d')!; const f = () => { g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h); draw(g) }; f(); let live = true; fontsReady().then(() => live && f()); return () => { live = false } }, [k]); return <canvas ref={r} className={className} style={{ aspectRatio: `${w}/${h}` }} aria-hidden /> }
 export const PatternPic = ({ id, color, ink, scale = 1 }: { id: string; color: string; ink: string[]; scale?: number }) => <Draw w={74} h={96} k={[id, color, ink, scale].join()} draw={(c) => { const s = .62; c.scale(s, s); c.fillStyle = color; c.fillRect(0, 0, 130, 170); PATTERNS[id]?.draw(c, 74 / s, 96 / s, ink.length ? ink : PATTERNS[id].ink, scale, color) }} />
 export const MotifPic = ({ id, a, b }: { id: string; a: string; b: string }) => <Draw w={52} h={52} k={id + a + b} draw={(c) => { c.translate(26, 26); drawMotif(c, id, 22, a, b) }} />
-export const PagePic = ({ type, accent, tone = 'ivory', lang = getLang() }: { type: string; accent: string; tone?: any; lang?: any }) => <Draw w={74} h={105} k={type + accent + tone + lang} draw={(c) => { c.scale(.5, .5); drawPage(c, type, 148, 210, accent, tone, true, true, 2.4, lang) }} />
+export const PagePic = ({ type, accent, tone = 'ivory', lang = getLang(), page }: { type: string; accent: string; tone?: any; lang?: any; page?: OwnPage }) => <Draw w={74} h={105} k={type + accent + tone + lang + (page ? JSON.stringify(page) : '')} draw={(c) => { c.scale(.5, .5); drawPage(c, type, 148, 210, accent, tone, true, true, 2.4, lang, page) }} />
+
+/** The front (or another side) of a design, flat. Photos appear as soon as they have loaded. */
+export const SidePic = ({ d, side = 'front', w = 92 }: { d: BookDesign; side?: Side; w?: number }) => { const s = sideSize(d, side), h = Math.round((w * s.h) / s.w), k = JSON.stringify([d.sides[side], d.els.filter((e) => e.side === side), d.size]); const [n, set] = useState(0); useEffect(() => { let live = true; picsReady(artPics(d)).then(() => live && set((v) => v + 1)); return () => { live = false } }, [k]); return <Draw w={w} h={h} k={k + n} draw={(c) => { c.scale(w / s.w, w / s.w); drawSide(c, d, side) }} /> }
 
 export function Colors({ value, onPick, list = SWATCHES, none, label }: { value: string | null; onPick: (c: string | null) => void; list?: string[]; none?: boolean; label: string }) { return <div className="swatches" role="group" aria-label={label}>{none && <button type="button" className="sw none" aria-pressed={value == null} aria-label={t('None')} onClick={() => onPick(null)} />}{list.map((c) => <button type="button" key={c} className="sw" style={{ background: c }} aria-pressed={value?.toLowerCase() === c} aria-label={c} onClick={() => onPick(c)} />)}<label className="sw any" aria-label={t('Any colour')}><input type="color" value={value ?? '#e4344f'} onChange={(e) => onPick(e.target.value)} /></label></div> }
 export function Seg<T extends string>({ value, onPick, items, label }: { value: T; onPick: (v: T) => void; items: { id: T; name: string; off?: boolean }[]; label: string }) { return <div className="seg" role="group" aria-label={label}>{items.map((i) => <button type="button" key={i.id} aria-pressed={value === i.id} disabled={i.off} onClick={() => onPick(i.id)}>{i.name}</button>)}</div> }

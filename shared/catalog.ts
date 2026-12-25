@@ -1,4 +1,4 @@
-import type { Art, BoardDesign, BookDesign, Design, Option, PriceLine } from './types.ts'
+import type { Art, BoardDesign, BookDesign, Design, Option, OwnPage, PriceLine } from './types.ts'
 
 /* ---------- Physical facts, in millimetres. The 3D model, the price and the print file all read these. ---------- */
 export const SIZES = {
@@ -43,8 +43,30 @@ export const PAGES: Record<string, { name: string; group: 'write' | 'plan' | 'tr
   mood: { name: 'Mood & gratitude', group: 'track', hint: 'A short daily check-in' },
   reading: { name: 'Reading log', group: 'track', hint: 'Books, stars, thoughts' },
   fitness: { name: 'Fitness', group: 'track', hint: 'Sets, reps, water' },
+  own: { name: 'My own page', group: 'plan', hint: 'Built by you, block by block' },
   recipe: { name: 'Recipes', group: 'track', hint: 'Ingredients and method' },
 }
+
+/** Blocks for a page the client builds. `h` is the usual height in rows; a page holds PAGE_ROWS rows. */
+export const PAGE_ROWS = 24
+export const BLOCKS: Record<string, { name: string; h: number; min: number; label?: string }> = {
+  lines: { name: 'Lines', h: 6, min: 2 },
+  dots: { name: 'Dots', h: 6, min: 2 },
+  tasks: { name: 'Tick list', h: 6, min: 2, label: 'To do' },
+  box: { name: 'Boxed space', h: 4, min: 2, label: 'Notes' },
+  week: { name: 'Seven days', h: 5, min: 3 },
+  month: { name: 'Month', h: 8, min: 6 },
+  hours: { name: 'Hours', h: 10, min: 5 },
+  habits: { name: 'Habits', h: 5, min: 3, label: 'Habits' },
+  water: { name: 'Water', h: 2, min: 2, label: 'Water' },
+  mood: { name: 'Mood', h: 2, min: 2, label: 'How was it?' },
+  stars: { name: 'Rating', h: 2, min: 2, label: 'My rating' },
+  quote: { name: 'Words', h: 3, min: 2, label: 'Small steps still move you' },
+  photo: { name: 'Photo', h: 7, min: 3 },
+  art: { name: 'Drawing', h: 5, min: 2 },
+}
+export const newPage = (): OwnPage => ({ title: '', blocks: [] })
+export const pageRows = (p: OwnPage) => p.blocks.reduce((n, b) => n + b.h, 0)
 
 export const FONTS = [
   { id: 'Young Serif', name: 'Young Serif' },
@@ -96,6 +118,13 @@ export const DEFAULT_OPTIONS: Option[] = rows.map(([id, group, name, price, cost
 /* ---------- What a design is made of ---------- */
 const hasFinish = (d: BookDesign, side: string) => d.els.some((e) => e.side === side && e.finish !== 'print')
 
+/** Every different photo printed on or in a book. The same photo used twice is paid once. */
+export const photosOf = (d: BookDesign) => [...new Set([
+  ...d.els.filter((e) => e.type === 'photo').map((e) => e.src ?? e.id),
+  ...Object.values(d.sides).flatMap((a) => (a.pattern === 'own' ? a.tile?.bits ?? [] : []).flatMap((b) => b.src ?? [])),
+  ...d.sections.flatMap((s) => (s.type === 'own' ? s.page?.blocks ?? [] : []).flatMap((b) => (b.type === 'photo' && b.src) || [])),
+])]
+
 /** Every part in a design, with quantities. Price, stock and the workshop sheet all come from this one list. */
 export function bom(d: Design): { id: string; qty: number }[] {
   const out: { id: string; qty: number }[] = []
@@ -107,14 +136,14 @@ export function bom(d: Design): { id: string; qty: number }[] {
   }
   if (d.kind === 'board') {
     add('board.' + d.size); add('frame.' + d.frame); add('surface.' + d.surface)
-    for (const i of d.items) add('b.' + i.type)
+    for (const i of d.items) add('b.' + (i.type === 'draw' ? 'motif' : i.type)) // a drawing is cut out like any other shape
     return out
   }
   add('size.' + d.size); add('cover.' + d.cover); add('bind.' + d.binding)
   add('pages.' + d.paper.gsm, pageCount(d) / PAGE_STEP)
   add('layout', d.sections.filter((s) => PAGES[s.type]?.group !== 'write').reduce((n, s) => n + s.pages / PAGE_STEP, 0))
   add('foil', (['front', 'back', 'spine', 'inside'] as const).filter((s) => hasFinish(d, s)).length)
-  if (d.els.some((e) => e.type === 'photo')) add('photo', d.els.filter((e) => e.type === 'photo').length)
+  add('photo', photosOf(d).length)
   if (d.sides.inside.pattern || d.els.some((e) => e.side === 'inside')) add('inside')
   const x = d.extras
   if (x.elastic) add('x.elastic')
@@ -181,6 +210,19 @@ export function checkDesign(d: any): asserts d is Design {
   const col = (v: any, m = 'colour') => { if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) bad(m) }
   const src = (v: any) => { if (v != null && (typeof v !== 'string' || !/^(\/uploads\/[\w.-]+|data:image\/(jpeg|png|webp);base64,[\w+/=]+)$/.test(v))) bad('image') }
   const txt = (v: any, n: number) => { if (v != null && (typeof v !== 'string' || v.length > n)) bad('text') }
+  let points = 0
+  const ink = (v: any) => {
+    if (v == null) return
+    if (typeof v !== 'object' || !Array.isArray(v.s) || v.s.length > 400 || ![0, 2, 4, 6, 8, 12].includes(v.sym)) bad('drawing')
+    num(v.ratio, .2, 5, 'drawing')
+    for (const k of v.s) {
+      col(k?.c); num(k.w, 1, 300, 'drawing')
+      if (!['pen', 'nib', 'marker', 'dots'].includes(k.b) || !Array.isArray(k.p) || k.p.length < 2 || k.p.length % 2) bad('drawing')
+      points += k.p.length; if (points > 60000) bad('drawing')
+      for (const n of k.p) if (!Number.isInteger(n) || n < -2000 || n > 7000) bad('drawing')
+    }
+  }
+  const opt = (v: any, list: any[], m: string) => { if (v != null && !list.includes(v)) bad(m) }
   if (!d || typeof d !== 'object') bad('empty')
   if (d.kind === 'board') {
     if (!Object.hasOwn(BOARD_SIZES, d.size)) bad('size')
@@ -191,7 +233,8 @@ export function checkDesign(d: any): asserts d is Design {
     if (new Set(d.items.map((i: any) => i.id)).size !== d.items.length) bad('items')
     for (const i of d.items) {
       if (typeof i.id !== 'string' || !i.id) bad('items')
-      if (!['photo', 'quote', 'note', 'word', 'tape', 'pin', 'lights', 'calendar', 'sprig', 'motif', 'clip'].includes(i.type)) bad('piece')
+      if (!['photo', 'quote', 'note', 'word', 'tape', 'pin', 'lights', 'calendar', 'sprig', 'motif', 'clip', 'draw'].includes(i.type)) bad('piece')
+      ink(i.ink); opt(i.look, ['polaroid', 'plain', 'cut'], 'photo'); if (i.ratio != null) num(i.ratio, .1, 10, 'photo')
       num(i.x, -0.2, 1.2, 'x'); num(i.y, -0.2, 1.2, 'y'); num(i.scale, 0.2, 5, 'scale'); num(i.rot, -400, 400, 'rot'); col(i.color); txt(i.text, 200); src(i.src)
     }
     return
@@ -201,16 +244,35 @@ export function checkDesign(d: any): asserts d is Design {
   if (!['matte', 'gloss', 'linen', 'leather', 'kraft', 'velvet'].includes(d.cover)) bad('cover')
   if (!['sewn', 'wire'].includes(d.binding)) bad('binding')
   if (![80, 100, 120].includes(d.paper?.gsm) || !['white', 'ivory', 'kraft', 'black'].includes(d.paper?.tone)) bad('paper')
-  for (const s of ['front', 'back', 'spine', 'inside']) { const a = d.sides?.[s]; col(a?.color); if (!Array.isArray(a.ink) || a.ink.length > 6) bad('ink'); a.ink.forEach((c: any) => col(c)); num(a.scale, 0.3, 3, 'scale'); txt(a.pattern, 30) }
+  for (const s of ['front', 'back', 'spine', 'inside']) { const a = d.sides?.[s]; col(a?.color); if (!Array.isArray(a.ink) || a.ink.length > 6) bad('ink'); a.ink.forEach((c: any) => col(c)); num(a.scale, 0.3, 3, 'scale'); txt(a.pattern, 30)
+    if (a.pattern === 'own' && !a.tile) bad('pattern')
+    if (a.tile != null) {
+      if (!Array.isArray(a.tile.bits) || !a.tile.bits.length || a.tile.bits.length > 8 || !['toss', 'grid', 'brick', 'rows', 'ring'].includes(a.tile.lay)) bad('pattern')
+      num(a.tile.gap, .5, 3, 'pattern')
+      for (const b of a.tile.bits) { if (!b || typeof b !== 'object') bad('pattern'); txt(b.text, 40); txt(b.font, 40); txt(b.motif, 30); src(b.src); ink(b.ink); if (b.ratio != null) num(b.ratio, .1, 10, 'pattern') }
+    }
+  }
   if (!Array.isArray(d.els) || d.els.length > 60) bad('elements')
   for (const e of d.els) {
     if (typeof e.id !== 'string' || !e.id) bad('element')
-    if (!['front', 'back', 'spine', 'inside'].includes(e.side) || !['text', 'motif', 'photo'].includes(e.type)) bad('element')
+    if (!['front', 'back', 'spine', 'inside'].includes(e.side) || !['text', 'motif', 'photo', 'draw'].includes(e.type)) bad('element')
     if (!['print', 'gold', 'silver', 'rose', 'holo'].includes(e.finish)) bad('finish')
-    num(e.x, -0.5, 1.5, 'x'); num(e.y, -0.5, 1.5, 'y'); num(e.size, 0.01, 4, 'size'); num(e.rot, -400, 400, 'rot'); col(e.color); if (e.plate != null) col(e.plate); txt(e.text, 200); src(e.src)
+    num(e.x, -0.5, 1.5, 'x'); num(e.y, -0.5, 1.5, 'y'); num(e.size, 0.01, 4, 'size'); num(e.rot, -400, 400, 'rot'); col(e.color); if (e.plate != null) col(e.plate); txt(e.text, 200); src(e.src); ink(e.ink)
+    if (e.type === 'draw' && !e.ink) bad('drawing')
+    opt(e.mask, ['none', 'circle', 'arch', 'rounded', 'heart', 'flower', 'blob', 'stamp', 'polaroid'], 'shape'); opt(e.look, ['mono', 'duo', 'poster', 'dots', 'line'], 'photo look')
+    if (e.edge != null) col(e.edge)
+    if (e.tone != null) col(e.tone)
+    for (const [k, lo, hi] of [['box', .1, 10], ['ratio', .1, 10], ['zoom', 1, 6], ['px', -1, 1], ['py', -1, 1]] as const) if (e[k] != null) num(e[k], lo, hi, 'photo')
   }
   if (!Array.isArray(d.sections) || d.sections.length > 20) bad('pages')
-  for (const s of d.sections) { if (!Object.hasOwn(PAGES, s.type)) bad('page type'); num(s.pages, PAGE_STEP, 320, 'pages'); if (s.pages % PAGE_STEP) bad('pages') }
+  for (const s of d.sections) { if (!Object.hasOwn(PAGES, s.type)) bad('page type'); num(s.pages, PAGE_STEP, 320, 'pages'); if (s.pages % PAGE_STEP) bad('pages')
+    if (s.type === 'own' && !s.page) bad('page')
+    if (s.page != null) {
+      txt(s.page.title, 60); if (!Array.isArray(s.page.blocks) || s.page.blocks.length > 16) bad('page')
+      for (const b of s.page.blocks) { if (!Object.hasOwn(BLOCKS, b?.type) || typeof b.id !== 'string') bad('page block'); num(b.h, 2, PAGE_ROWS, 'page block'); txt(b.label, 120); txt(b.motif, 30); src(b.src); ink(b.ink); if (b.ratio != null) num(b.ratio, .1, 10, 'page block') }
+      if (pageRows(s.page) > PAGE_ROWS) bad('page')
+    }
+  }
   if (!['en', 'fr', 'ar'].includes(d.lang)) bad('language')
   col(d.accent)
   const x = d.extras

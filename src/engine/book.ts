@@ -1,7 +1,8 @@
 import * as THREE from 'three'
-import type { BookDesign, El, Side } from '../../shared/types.ts'
+import type { BookDesign, El, Section, Side } from '../../shared/types.ts'
 import { blockMm, BOARD_MM, CALIPER, PAGES, SIZES } from '../../shared/catalog.ts'
 import { elBox, sideSize } from '../art/render.ts'
+import { drawStickers, stickerBits } from '../art/stickers.ts'
 import { PAPER } from '../art/pages.ts'
 import { drawMotif } from '../art/motifs.ts'
 import { calm, dispose, metalMat, prop, props, Spring, type Hit, type Model, type Stage } from './stage.ts'
@@ -82,15 +83,15 @@ export class Book implements Model {
     let z = zb + tb; const px = this.wire ? .012 : .01, pr = Math.max(0, ro - .02), edge = d.extras.edges ?? PAPER[d.paper.tone]
     for (const sec of [...d.sections].reverse()) {
       const th = (sec.pages / 2) * CALIPER[d.paper.gsm] / U, name = PAGES[sec.type].name
-      part('sec:' + sec.id, [geo, sec.type, sec.pages, d.paper.gsm, d.paper.tone, d.accent, d.lang, edge].join(), [0, 0, z], `${name}, ${sec.pages} pages`, (g) => {
+      part('sec:' + sec.id, [geo, sec.type, sec.page ? JSON.stringify(sec.page) + this.late : '', sec.pages, d.paper.gsm, d.paper.tone, d.accent, d.lang, edge].join(), [0, 0, z], `${name}, ${sec.pages} pages`, (g) => {
         const w = W - .035, hh = H - .06, geo3 = slab(w, hh, th, { shape: rr(px, -hh / 2, w, hh / 2, 0, pr), bevel: 0, edgeUv: 1 / (256 * .0042), ...hs })
-        const top = this.page(sec.type, true), side = new THREE.MeshStandardMaterial({ map: edgeMap(edge), roughness: d.extras.edges ? .4 : .9 })
+        const top = this.page(sec, true), side = new THREE.MeshStandardMaterial({ map: edgeMap(edge), roughness: d.extras.edges ? .4 : .9 })
         g.add(new THREE.Mesh(geo3, [new THREE.MeshStandardMaterial({ map: top, roughness: .93 }), new THREE.MeshStandardMaterial({ color: PAPER[d.paper.tone], roughness: .93 }), side]))
       }); z += th
     }
     const x = d.extras
     if (x.pocket) part('pocket', [geo, JSON.stringify(d.sides.inside.color)].join(), [0, 0, zb + tb + .002], 'Back pocket', (g) => { const w = W - .1, hh = H * .56, s2 = new THREE.Shape(); s2.moveTo(.06, -H / 2 + .05); s2.lineTo(w, -H / 2 + .05); s2.lineTo(w, -H / 2 + .05 + hh * .82); s2.quadraticCurveTo(w * .5, -H / 2 + .05 + hh * .98, .06, -H / 2 + .05 + hh); s2.closePath(); const c = new THREE.Color(d.sides.inside.color).lerp(new THREE.Color('#fff'), .25); g.add(new THREE.Mesh(slab(W, H, .007, { shape: s2, bevel: .002 }), new THREE.MeshStandardMaterial({ color: c, roughness: .85 }))); const st = new THREE.Mesh(slab(W, H, .002, { shape: rr(.075, -H / 2 + .062, w - .013, -H / 2 + .075, .004, .004) }), new THREE.MeshStandardMaterial({ color: c.clone().multiplyScalar(.75), roughness: .9 })); st.position.z = .007; g.add(st) })
-    if (x.stickers) part('stickers', [geo, d.accent].join(), [0, 0, zb + tb + (x.pocket ? .01 : .003)], 'Sticker sheet', (g) => { const w = W - .16, hh = H - .3, c = canvas(420, 420 * hh / w), q = c.getContext('2d')!; q.fillStyle = '#fffdfb'; q.fillRect(0, 0, c.width, c.height); const ids = ['heart', 'star', 'daisy', 'sun', 'cherry', 'cloud', 'butterfly', 'lemon', 'smile', 'moon', 'bloom', 'mushroom', 'crown', 'eye', 'leaf'], cols = [d.accent, '#ffb03a', '#e4344f', '#0f5e78', '#f59ab5', '#2f6b4f'], cw = c.width / 3, n = Math.floor(c.height / cw); for (let i = 0; i < n * 3; i++) { const cx = (i % 3 + .5) * cw, cy = (Math.floor(i / 3) + .5) * c.height / n; q.save(); q.translate(cx, cy); q.shadowColor = 'rgba(60,20,30,.35)'; q.shadowBlur = 5; for (let a = 0; a < 12; a++) { q.save(); q.translate(Math.cos(a / 2) * 6, Math.sin(a / 2) * 6); drawMotif(q, ids[i % ids.length], cw * .36, '#fff', '#fff'); q.restore(); q.shadowColor = 'transparent' } drawMotif(q, ids[i % ids.length], cw * .36, cols[i % cols.length], '#fff0c9'); q.restore() } const m = new THREE.MeshPhysicalMaterial({ map: tex(c), roughness: .3, clearcoat: .6 }); g.add(new THREE.Mesh(slab(W, H, .003, { shape: rr(.08, -hh / 2, .08 + w, hh / 2, .03, .03) }), [m, m, m])); const uv = (g.children[0] as THREE.Mesh).geometry.getAttribute('uv'), P = (g.children[0] as THREE.Mesh).geometry.getAttribute('position'); for (let i = 0; i < uv.count; i++) uv.setXY(i, (P.getX(i) - .08) / w, P.getY(i) / hh + .5) })
+    if (x.stickers) part('stickers', [geo, d.accent, JSON.stringify(stickerBits(d))].join(), [0, 0, zb + tb + (x.pocket ? .01 : .003)], 'Sticker sheet', (g) => { const w = W - .16, hh = H - .3, c = canvas(420, 420 * hh / w), q = c.getContext('2d')!; q.fillStyle = '#fffdfb'; q.fillRect(0, 0, c.width, c.height); drawStickers(q, d, c.width, c.height); const m = new THREE.MeshPhysicalMaterial({ map: tex(c), roughness: .3, clearcoat: .6 }); g.add(new THREE.Mesh(slab(W, H, .003, { shape: rr(.08, -hh / 2, .08 + w, hh / 2, .03, .03) }), [m, m, m])); const uv = (g.children[0] as THREE.Mesh).geometry.getAttribute('uv'), P = (g.children[0] as THREE.Mesh).geometry.getAttribute('position'); for (let i = 0; i < uv.count; i++) uv.setXY(i, (P.getX(i) - .08) / w, P.getY(i) / hh + .5) })
     const topSec = d.sections[0] ? T / 2 - tb - (d.sections[0].pages / 2) * CALIPER[d.paper.gsm] / U : 0
     const tail = .34, rx = this.wire ? .2 : .3
     if (x.ribbon) part('ribbon', [geo, x.ribbon].join(), [0, 0, topSec], 'Ribbon bookmark', (g) => { const p: [number, number, number][] = [], y0 = H / 2 - .035; for (let i = 0; i <= 10; i++) p.push([rx, y0 - (H - .05) * (i / 10), 0]); for (let i = 1; i <= 14; i++) { const t = i / 14; p.push([rx + Math.sin(t * 2.2) * .035, y0 - (H - .05) - tail * t, Math.sin(t * Math.PI * 1.15) * .05]) } g.add(new THREE.Mesh(strip(p, .055, .005, .035), this.cloth(x.ribbon!, 'linen', 1))) })
@@ -104,7 +105,9 @@ export class Book implements Model {
   }
   private snap(p: Part) { p.x.set(p.x.t); p.y.set(p.y.t); p.z.set(p.z.t) }
   paint(side: Side) { const [rough] = COVER[this.d.cover]; this.sides[side].draw(this.d, side === 'inside' ? .9 : rough, () => { this.paint(side); this.wake(); this.onArt?.() }) }
-  private page(type: string, right: boolean) { const k = [type, right, this.d.size, this.d.paper.tone, this.d.accent, this.d.lang].join(); let t = this.ptex.get(k); if (!t) { if (this.ptex.size > 24) { const f = this.ptex.keys().next().value!; this.ptex.get(f)!.dispose(); this.ptex.delete(f) } t = pageTex(this.d, type, right, this.px * .75); this.ptex.set(k, t) } return t }
+  /** goes up when a photo on a client's own page has loaded, so the page is drawn again */
+  private late = 0
+  private page(sec: Section, right: boolean) { const k = [sec.type, sec.page ? JSON.stringify(sec.page) + this.late : '', right, this.d.size, this.d.paper.tone, this.d.accent, this.d.lang].join(); let t = this.ptex.get(k); if (!t) { if (this.ptex.size > 24) { const f = this.ptex.keys().next().value!; this.ptex.get(f)!.dispose(); this.ptex.delete(f) } t = pageTex(this.d, sec, right, this.px * .75, () => { this.late++; this.openSig = ''; this.update(this.d); this.wake() }); this.ptex.set(k, t) } return t }
 
   setMode(m: BookMode) { if (m === this.mode) return; this.mode = m; this.ex.to(m === 'explode' ? 1 : 0); this.open.to(m === 'open' ? 1 : 0); if (m === 'open') this.buildOpen(); this.layout(); this.wake() }
   /** Heights of the floating layers when the book is pulled apart. */
@@ -130,7 +133,7 @@ export class Book implements Model {
   /* ----- open book ----- */
   get spreads() { const n = this.d.sections.length; return n * 2 + 1 }
   private frac(s: number) { return Math.min(1, Math.max(0, s / (this.spreads - 1))) }
-  pagesAt(s: number): [string | null, string | null] { const S = this.d.sections; const at = (i: number) => (i < 0 || i >= S.length * 2 ? null : S[Math.floor(i / 2)].type); return [at(s - 1), at(s)] }
+  pagesAt(s: number): [Section | null, Section | null] { const S = this.d.sections; const at = (i: number) => (i < 0 || i >= S.length * 2 ? null : S[Math.floor(i / 2)]); return [at(s - 1), at(s)] }
   sectionAt(s: number) { return this.d.sections[Math.min(this.d.sections.length - 1, Math.floor(s / 2))] }
   private buildOpen() {
     for (const [g, isR] of [[this.left, false], [this.right, true]] as const) {
@@ -149,7 +152,7 @@ export class Book implements Model {
     s = Math.max(0, Math.min(this.spreads - 1, s)); this.want = s; if (s === this.spread || this.leaf) return
     if (this.mode !== 'open' || calm) { this.spread = s; this.buildOpen(); return }
     const from = this.spread, fwd = s > from, a = fwd ? from : s, b = fwd ? s : from, w = this.W - .035, hh = this.H - .06, g = new THREE.Group(), geo = new THREE.PlaneGeometry(w, hh, 26, 1), P = this.pagesAt(a)[1], Q = this.pagesAt(b)[0]
-    const m = (t: string | null, r: boolean, side: THREE.Side) => { const x = t ? this.page(t, r) : null; let map = x; if (x && !r) { map = x.clone(); map.wrapS = THREE.RepeatWrapping; map.repeat.x = -1; map.offset.x = 1; map.needsUpdate = true } return new THREE.MeshStandardMaterial({ map, color: x ? '#fff' : PAPER[this.d.paper.tone], roughness: .93, side }) }
+    const m = (t: Section | null, r: boolean, side: THREE.Side) => { const x = t ? this.page(t, r) : null; let map = x; if (x && !r) { map = x.clone(); map.wrapS = THREE.RepeatWrapping; map.repeat.x = -1; map.offset.x = 1; map.needsUpdate = true } return new THREE.MeshStandardMaterial({ map, color: x ? '#fff' : PAPER[this.d.paper.tone], roughness: .93, side }) }
     g.add(new THREE.Mesh(geo, m(P, true, THREE.FrontSide)), new THREE.Mesh(geo, m(Q, false, THREE.BackSide))); g.children.forEach((c) => { c.castShadow = true; (c as THREE.Mesh).frustumCulled = false }); this.body.add(g)
     this.leaf = { g, t: new Spring(fwd ? 0 : 1, 26, 10.4), from: a, to: b }; this.leaf.t.to(fwd ? 1 : 0); this.spread = s
     // the page underneath is already the next one

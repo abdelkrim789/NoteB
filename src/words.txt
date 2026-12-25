@@ -783,3 +783,150 @@ What it costs you | Ce que ça vous coûte | تكلفته عليك
 {o} sent again | {o} renvoyée | أُعيد إرسال {o}
 {o} returned | {o} retourné | أُرجع {o}
 Backing and hooks | Dos et crochets | الظهر والخطاطيف
+Make it only yours | Rien qu’à vous | اجعله لك وحدك
+From my photos | Avec mes photos | من صوري
+From my name | Avec mon nom | من اسمي
+Draw it by hand | Dessiner au doigt | ارسمه بيدك
+Draw by hand | Dessiner au doigt | ارسم بيدك
+My own pattern | Mon propre motif | نقشي الخاص
+My own | Le mien | نقشي
+Change my pattern | Modifier mon motif | عدّل نقشي
+A cover from my photos | Une couverture avec mes photos | غلاف من صوري
+A cover from my name | Une couverture avec mon nom | غلاف من اسمي
+Your photos, up to six | Vos photos, six au maximum | صورك، حتى ست صور
+Faces, pets, places, your best friend. We cut out the background for you. | Un visage, un animal, un lieu, votre meilleure amie. Nous détourons le fond pour vous. | وجوه، حيوانات، أماكن، أعز أصدقائك. نحن نزيل الخلفية عنك.
+Words on it, if you like | Des mots dessus, si vous voulez | كلمات عليه إن أردت
+Your name or a few words | Votre nom ou quelques mots | اسمك أو بضع كلمات
+A small line under it, if you like | Une petite ligne dessous, si vous voulez | سطر صغير تحته إن أردت
+my notes, 2027 | mes notes, 2027 | ملاحظاتي، 2027
+How should it feel? | Quelle ambiance ? | ما الإحساس الذي تريده؟
+Things you love, up to four | Ce que vous aimez, quatre au maximum | أشياء تحبها، حتى أربعة
+Add my own drawing | Ajouter mon dessin | أضف رسمي
+Change my drawing | Changer mon dessin | غيّر رسمي
+Remove my drawing | Retirer mon dessin | احذف رسمي
+Show me my covers | Voir mes couvertures | أرني أغلفتي
+Which one is you? | Laquelle vous ressemble ? | أيها يشبهك؟
+More ideas | Plus d’idées | أفكار أخرى
+Cutting out your photo. New covers are coming. | Détourage de votre photo. D’autres couvertures arrivent. | نقصّ صورتك الآن. أغلفة جديدة في الطريق.
+Cutting out your photo | Détourage de votre photo | نقصّ صورتك الآن
+Cover {n} | Couverture {n} | الغلاف {n}
+Photo {n} | Photo {n} | الصورة {n}
+Match the back, spine and inside too | Assortir aussi le dos, la tranche et l’intérieur | نسّق الظهر والكعب والداخل أيضاً
+After you keep it, you can still move, change or remove every piece. | Une fois gardée, vous pouvez encore déplacer, changer ou retirer chaque élément. | بعد اعتماده يمكنك تحريك كل قطعة أو تغييرها أو حذفها.
+Keep this cover | Garder cette couverture | اعتمد هذا الغلاف
+Cancel | Annuler | إلغاء
+Add photos | Ajouter des photos | أضف صوراً
+From my photo | De ma photo | من صورتي
+Joyful | Joyeux | مرح
+Bold | Audacieux | جريء
+Calm | Calme | هادئ
+Night | Nuit | ليلي
+Nature | Nature | طبيعي
+What repeats, up to six | Ce qui se répète, six au maximum | ما الذي يتكرر، حتى ستة
+My photo, cut out | Ma photo détourée | صورتي مقصوصة
+Draw a shape | Dessiner une forme | ارسم شكلاً
+A name, a letter, a word | Un nom, une lettre, un mot | اسم أو حرف أو كلمة
+Add | Ajouter | أضف
+How it repeats | Comment ça se répète | كيف يتكرر
+Tossed | En vrac | متناثر
+Steps | Décalé | متدرج
+Rows | En lignes | صفوف
+Ribbons | En rubans | أشرطة
+Circles | En cercles | دوائر
+Colours | Couleurs | الألوان
+Colour set {n} | Palette {n} | مجموعة ألوان {n}
+Background | Fond | الخلفية
+Space | Espace | المسافة
+Keep this pattern | Garder ce motif | اعتمد هذا النقش
+My drawing | Mon dessin | رسمي
+Draw on your cover | Dessinez sur votre couverture | ارسم على غلافك
+Draw here with your finger | Dessinez ici avec le doigt | ارسم هنا بإصبعك
+Start over | Recommencer | ابدأ من جديد
+Brush | Pinceau | الفرشاة
+Pen | Stylo | قلم
+Calligraphy | Calligraphie | خط عربي
+Marker | Feutre | قلم عريض
+Dots | Points | نقاط
+Thickness | Épaisseur | السماكة
+Mirror | Miroir | مرآة
+Use my drawing | Utiliser mon dessin | استعمل رسمي
+Make my board for me | Composez mon tableau | رتّبوا لوحتي لي
+Add photos and wishes. We arrange them, you choose. | Ajoutez photos et souhaits. Nous composons, vous choisissez. | أضف صورك وأمنياتك. نحن نرتبها وأنت تختار.
+Photos of what you want, up to sixteen | Photos de ce que vous voulez, seize au maximum | صور لما تتمناه، حتى ست عشرة
+The big words in the middle | Les grands mots au centre | الكلمات الكبيرة في الوسط
+My year | Mon année | سنتي
+What do you wish for? Up to six | Que souhaitez-vous ? Six au maximum | ماذا تتمنى؟ حتى ست أمنيات
+Or write your own | Ou écrivez le vôtre | أو اكتب أمنيتك
+Show me my board | Voir mon tableau | أرني لوحتي
+Keep this board | Garder ce tableau | اعتمد هذه اللوحة
+Travel | Voyager | السفر
+Health | La santé | الصحة
+Family | La famille | العائلة
+Good grades | De bonnes notes | علامات جيدة
+My own home | Mon chez-moi | بيتي الخاص
+Save money | Économiser | ادخار المال
+Read more | Lire plus | قراءة أكثر
+Inner peace | La paix intérieure | السلام الداخلي
+New job | Un nouveau travail | عمل جديد
+Learn a language | Apprendre une langue | تعلّم لغة
+Gallery | Galerie | معرض
+Scattered | En vrac | متناثرة
+Around the words | Autour des mots | حول الكلمات
+Hung on lights | Sous les lumières | معلّقة تحت الأضواء
+By theme | Par thème | حسب الموضوع
+Make my own page | Créer ma propre page | اصنع صفحتي بنفسي
+Stack ticks, hours, habits, a photo or your drawing. | Empilez cases, heures, habitudes, une photo ou votre dessin. | رتّب المهام والساعات والعادات أو صورة أو رسمك.
+My own page | Ma propre page | صفحتي الخاصة
+Built by you, block by block | Créée par vous, bloc par bloc | تبنيها بنفسك قطعة قطعة
+Change this page | Modifier cette page | عدّل هذه الصفحة
+{n} rows free | {n} lignes libres | {n} أسطر متبقية
+Full | Pleine | ممتلئة
+The page is full. Make a block smaller or remove one. | La page est pleine. Réduisez un bloc ou retirez-en un. | الصفحة ممتلئة. صغّر قطعة أو احذف واحدة.
+Smaller | Plus petit | أصغر
+Taller | Plus haut | أطول
+Title | Titre | العنوان
+Put it in my book | L’ajouter à mon carnet | ضعها في دفتري
+My page | Ma page | صفحتي
+My day | Ma journée | يومي
+My week | Ma semaine | أسبوعي
+Study | Étude | الدراسة
+Lines | Lignes | أسطر
+Tick list | Liste à cocher | قائمة مهام
+Seven days | Sept jours | سبعة أيام
+Month | Mois | الشهر
+Hours | Heures | ساعات
+Water | Eau | الماء
+Mood | Humeur | المزاج
+Rating | Note | تقييم
+To do | À faire | للإنجاز
+Notes | Notes | ملاحظات
+How was it? | Comment ça va ? | كيف كان يومك؟
+My rating | Ma note | تقييمي
+Cut out the background | Détourer le fond | قصّ الخلفية
+Cut out | Détourée | مقصوصة
+We could not find a clear subject in this photo | Aucun sujet net trouvé dans cette photo | لم نجد عنصراً واضحاً في هذه الصورة
+Fill the whole side | Remplir toute la face | املأ الوجه كله
+Look | Style | المظهر
+As it is | Telle quelle | كما هي
+Black and white | Noir et blanc | أبيض وأسود
+Two inks | Deux encres | لونان
+Screen print | Sérigraphie | طباعة فنية
+Pop dots | Points pop | نقاط بوب
+Drawn line | Trait dessiné | خطوط مرسومة
+Pebble | Galet | حصاة
+Stamp | Timbre | طابع بريد
+Snapshot | Polaroid | صورة فورية
+Whole photo | Photo entière | الصورة كاملة
+Paper behind it | Papier derrière | الورق خلفها
+Paper border | Bord de papier | إطار ورقي
+Zoom | Zoom | تكبير
+Left, right | Gauche, droite | يمين ويسار
+Up, down | Haut, bas | أعلى وأسفل
+A cover that is only yours | Une couverture rien qu’à vous | غلاف لك وحدك
+Write your name and choose one. Or use your own photos, your drawing, your pattern. | Écrivez votre nom et choisissez. Ou partez de vos photos, de votre dessin, de votre motif. | اكتب اسمك واختر. أو استعمل صورك أو رسمك أو نقشك.
+Go back | Retour | رجوع
+Freehand | Libre | حر
+Boxed space | Cadre | مربع
+Start from an empty cover | Partir d’une couverture vide | ابدأ من غلاف فارغ
+Flower | Fleur | زهرة
+This device cannot cut out photos | Cet appareil ne peut pas détourer les photos | هذا الجهاز لا يستطيع قصّ الصور
